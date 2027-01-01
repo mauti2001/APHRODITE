@@ -14,7 +14,7 @@ for path in (lab_text, town_text):
 
 def replace_label(source: str, label: str, body: str) -> str:
     pattern = rf"(?ms)^{re.escape(label)}::\n.*?(?=^[A-Za-z0-9_]+::|\Z)"
-    updated, count = re.subn(pattern, f"{label}::\n{body.rstrip()}\n\n", source, count=1)
+    updated, count = re.subn(pattern, lambda _match: f"{label}::\n{body.rstrip()}\n\n", source, count=1)
     if count != 1:
         raise SystemExit(f"Could not replace expected dialogue label: {label}")
     return updated
