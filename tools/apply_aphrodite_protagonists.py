@@ -32,7 +32,7 @@ def main() -> None:
     replace(assets / "male_fire_red_overworld.png",
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_fire_red_overworld.png",
-            root / "graphics/object_events/pics/people/leaf_normal.png")
+            root / "graphics/object_events/pics/people/green_normal.png")
     print("APHRODITE male/female overworld player graphics installed.")
 
 if __name__ == "__main__":
