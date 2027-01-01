@@ -47,6 +47,8 @@ jobs:
           ./install.sh ../
       - name: Assemble APHRODITE workspace
         run: bash tools/prepare_aphrodite_workspace.sh
+      - name: Apply APHRODITE starter names
+        run: python3 tools/apply_aphrodite_starters.py upstream/pokefirered
       - name: Apply Fairy type patch
         run: python3 tools/apply_fairy_type.py
       - name: Compile FireRed Rev 1 with APHRODITE type changes
