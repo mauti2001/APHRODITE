@@ -1,0 +1,31 @@
+name: Package APHRODITE source repository
+
+on:
+  push:
+    paths:
+      - ".github/workflows/package-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create source archive
+        run: |
+          zip -r APHRODITE-source-and-plan.zip . \
+            -x ".git/*" \
+            -x "APHRODITE-source-and-plan.zip"
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: APHRODITE-source-and-plan
+          path: APHRODITE-source-and-plan.zip
+          if-no-files-found: error
+          retention-days: 30
