@@ -10,8 +10,11 @@ test -f "$ROOT/data/starter_species.json"
 test -f "$ROOT/assets/starters/MANIFEST.json"
 
 rm -rf "$DEST"
-mkdir -p "$DEST/assets" "$DEST/data" "$DEST/docs" "$DEST/assets/world"
+mkdir -p "$DEST/assets" "$DEST/data" "$DEST/docs" "$DEST/assets/world" "$DEST/assets/protagonists"
 cp -R "$ROOT/assets/starters" "$DEST/assets/starters"
+if [[ -d "$ROOT/assets/protagonists" ]]; then
+  cp -R "$ROOT/assets/protagonists/." "$DEST/assets/protagonists/"
+fi
 if [[ -f "$ROOT/assets/World/a_detailed_pixel_art_game_tileset_sprite_sheet_on.png" ]]; then
   cp "$ROOT/assets/World/a_detailed_pixel_art_game_tileset_sprite_sheet_on.png" "$DEST/assets/world/aphrodite_tileset_concept.png"
 fi
@@ -21,4 +24,4 @@ cp "$ROOT/docs/FIRERED_REV1_INTEGRATION.md" "$DEST/docs/FIRERED_REV1_INTEGRATION
 python3 "$ROOT/tools/validate_starter_assets.py"
 
 echo "APHRODITE overlay staged at: $DEST"
-echo "This stages project data and candidate assets only; it does not patch FireRed engine tables."
+echo "Protagonist art staged as source assets; playable gender selection and battle graphics still require engine integration."
