@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map APHRODITE's directional frames to the exact FireRed walk animation slots."""
+"""Convert the full 4x4 APHRODITE character sheets to FireRed's 9-frame layout."""
 from pathlib import Path
 from PIL import Image
 
@@ -13,35 +13,35 @@ def replace(source: Path, target: Path) -> None:
             raise SystemExit(f"Unexpected FireRed target format: {old.size} {old.mode}")
         palette_image = old.copy()
         transparency_index = int(old.info.get("transparency", 0))
-    if sheet.size != (32, 128):
-        raise SystemExit(f"Expected 32x128 source sheet, got {sheet.size}")
 
-    # Source: two 16x32 cells per row. Rows are south, north, west, then
-    # auxiliary poses. In each directional row, left is the standing pose
-    # and right is the alternate stepping pose.
-    cells = []
-    for row in range(4):
-        for col in range(2):
-            cells.append(sheet.crop((col * 16, row * 32,
-                                     (col + 1) * 16, (row + 1) * 32)))
+    # Use the full 64x128 source (4 columns x 4 directional rows), not the
+    # reduced 32x128 preview sheet which discards half of the animation poses.
+    if sheet.size != (64, 128):
+        raise SystemExit(f"Expected full APHRODITE sheet 64x128, got {sheet.size}")
 
-    # FireRed RedGreenNormal slots:
-    # 0 south idle, 1 north idle, 2 west idle,
-    # 3/4 south step/idle, 5/6 north step/idle, 7/8 west step/idle.
-    # East is produced by the engine's horizontal flip of west.
-    order = [cells[0], cells[2], cells[4],
-             cells[1], cells[0],
-             cells[3], cells[2],
-             cells[5], cells[4]]
+    cells = [[sheet.crop((col * 16, row * 32,
+                          (col + 1) * 16, (row + 1) * 32))
+              for col in range(4)] for row in range(4)]
+
+    # Full-sheet row order: front, left profile, right profile, back.
+    # FireRed slots: 0 front idle, 1 back idle, 2 left idle,
+    # 3/4 front steps, 5/6 back steps, 7/8 left-profile steps.
+    # Select two distinct stepping poses from the four-frame walk cycle.
+    front, side, back = cells[0], cells[1], cells[3]
+    order = [
+        front[0], back[0], side[0],
+        front[1], front[0],
+        back[1], back[0],
+        side[1], side[0],
+    ]
     strip = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
     for index, frame in enumerate(order):
         strip.alpha_composite(frame, (index * 16, 0))
 
     indexed = strip.convert("RGB").quantize(
         palette=palette_image, dither=Image.Dither.NONE)
-    alpha = strip.getchannel("A")
-    indexed.paste(transparency_index, mask=alpha.point(
-        lambda value: 255 if value < 128 else 0))
+    indexed.paste(transparency_index, mask=strip.getchannel("A").point(
+        lambda alpha: 255 if alpha < 128 else 0))
     indexed.info["transparency"] = transparency_index
     indexed.save(target, optimize=True)
 
@@ -49,11 +49,11 @@ def main() -> None:
     import sys
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "upstream/pokefirered")
     assets = Path("assets/protagonists")
-    replace(assets / "male_fire_red_overworld.png",
+    replace(assets / "male_overworld.png",
             root / "graphics/object_events/pics/people/red_normal.png")
-    replace(assets / "female_fire_red_overworld.png",
+    replace(assets / "female_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE directional frames mapped to FireRed step/idle animation slots.")
+    print("Full APHRODITE 4x4 walk cycles mapped to FireRed's native 9-frame animation.")
 
 if __name__ == "__main__":
     main()
