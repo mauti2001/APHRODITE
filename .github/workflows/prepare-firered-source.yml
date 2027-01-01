@@ -1,0 +1,38 @@
+name: Prepare FireRed Rev 1 source
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/base-rom.json"
+      - ".github/workflows/prepare-firered-source.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout APHRODITE project
+        uses: actions/checkout@v4
+
+      - name: Checkout official FireRed decompilation source
+        uses: actions/checkout@v4
+        with:
+          repository: pret/pokefirered
+          ref: master
+          path: upstream/pokefirered
+
+      - name: Verify the selected Rev 1 target exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f upstream/pokefirered/Makefile
+          test -f upstream/pokefirered/config.mk
+          grep -q 'GAME_REVISION ?= 0' upstream/pokefirered/config.mk
+          grep -q 'BUILD_NAME := $(BUILD_NAME)_rev1' upstream/pokefirered/config.mk
+          echo "Upstream FireRed source checked out."
+          echo "APHRODITE target: FireRed USA Rev 1 (BPRE)."
+          echo "Build target documented upstream: make firered_rev1."
+          echo "This job verifies source availability only; it does not build or modify a ROM."
