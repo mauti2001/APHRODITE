@@ -6,13 +6,13 @@ from PIL import Image
 W, H = 16, 32
 
 def fit_frame(frame: Image.Image) -> Image.Image:
-    # Keep the original GBA cell size but scale the artwork down within it.
+    # Fill the native GBA cell more fully; nearest-neighbor keeps pixel edges crisp.
     bbox = frame.getbbox()
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if bbox is None:
         return out
     art = frame.crop(bbox)
-    scale = min(11 / art.width, 24 / art.height, 1.0)
+    scale = min(15 / art.width, 31 / art.height)
     size = (max(1, round(art.width * scale)),
             max(1, round(art.height * scale)))
     art = art.resize(size, Image.Resampling.NEAREST)
