@@ -1,35 +1,32 @@
 #!/usr/bin/env python3
-"""Install APHRODITE player overworld sheets into the FireRed player slots.
-
-The source art is converted to the exact canvas and indexed-PNG mode expected
-by the upstream object-event graphics pipeline. Existing movement animation
-tables are retained; only the player image data is replaced.
-"""
+"""Install APHRODITE overworld sheets into the FireRed player image slots."""
 from pathlib import Path
 from PIL import Image
 
 def replace(source: Path, target: Path) -> None:
     if not source.is_file() or not target.is_file():
-        raise SystemExit(f"Missing player asset: {source} or FireRed target: {target}")
-    with Image.open(source) as im:
-        im = im.convert("RGBA")
-        with Image.open(target) as old:
-            size = old.size
-            # Keep the engine's exact frame-sheet canvas to avoid corrupting
-            # the object-event image table. Fit the custom sheet to that canvas.
-            im = im.resize(size, Image.Resampling.NEAREST)
-        # FireRed's PNG-to-4bpp pipeline consumes indexed PNGs.
-        pal = Image.new("P", (1, 1))
-        pal.putpalette([
-            c for rgb in [(0,0,0),(255,255,255),(180,40,40),(220,170,70),
-                          (70,100,150),(70,140,90),(120,80,150),(170,120,90),
-                          (40,40,40),(230,190,150),(130,130,130),(240,220,120),
-                          (80,160,180),(180,100,120),(100,70,50),(240,240,240)]
-            for c in rgb
-        ] + [0] * (768 - 48))
-        im = im.quantize(palette=pal, dither=Image.Dither.NONE)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        im.save(target, optimize=True)
+        raise SystemExit(f"Missing player asset or upstream target: {source} / {target}")
+    with Image.open(source) as src:
+        rgba = src.convert("RGBA")
+    with Image.open(target) as old:
+        size = old.size
+    rgba = rgba.resize(size, Image.Resampling.NEAREST)
+    # Convert RGB (Pillow requires RGB/L input for palette quantization).
+    # Reserve palette index 0 for transparent pixels.
+    rgb = Image.new("RGB, size, (0, 0, 0))
+    rgb.paste(rgba.convert("RGB"))
+    palette = Image.new("P", (1, 1))
+    colors = [(0,0,0),(255,255,255),(180,40,40),(220,170,70),
+              (70,100,150),(70,140,90),(120,80,150),(170,120,90),
+              (40,40,40),(230,190,150),(130,130,130),(240,220,120),
+              (80,160,180),(180,100,120),(100,70,50),(240,240,240)]
+    palette.putpalette([v for c in colors for v in c] + [0] * (768 - 48))
+    indexed = rgb.quantize(palette=palette, dither=Image.Dither.NONE)
+    alpha = rgba.getchannel("A")
+    indexed.paste(0, mask=alpha.point(lambda a: 255 if a < 128 else 0))
+    indexed.info["transparency"] = 0
+    target.parent.mkdir(parents=True, exist_ok=True)
+    indexed.save(target, optimize=True)
 
 def main() -> None:
     import sys
