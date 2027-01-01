@@ -1,29 +1,24 @@
 # APHRODITE
 
-Original Pokémon FireRed-inspired GBA fan project.
+Original monster-catching adventure planned as a Pokémon FireRed-inspired GBA project (BPRE), with original creatures, maps, characters and story.
 
-## Visual direction
-- Preserve the agreed colorful GBA pixel-art style.
-- Keep a consistent visual language across creatures, environments, interfaces and battles.
+## Project contents
+- `docs/GAME_DESIGN.md`: gameplay loop, controls, battles and progression.
+- `docs/WORLD_AND_MISSIONS.md`: nine-region world framework and mission types.
+- `docs/STORY_AND_CAST.md`: story premise and cast requirements.
+- `docs/TECHNICAL_ROADMAP.md`: implementation milestones and technical limits.
+- `docs/STARTERS.md`: confirmed starter evolution lines.
+- `data/`: editable planning tables, including 400 Pokédex planning slots.
+- `tools/validate_project.py`: checks planning CSV structure.
+- `.github/workflows/validate-data.yml`: validates project data on relevant pushes and pull requests.
 
-## Confirmed starter evolution lines
-1. LUNÌO → LUNAVRA → NOCTILUME
-2. ROCCIÒLO → CRAGORNO → GEMMADRAGO
-3. ELETTINO → SAETTIX → FULGARIS
-
-Mega Evolutions are planned for the final stages; their designs and game data are not yet implemented.
-
-## Project scope
-The intended project includes original characters, dialogue, towns, routes, regions, trainers, gyms, villains, a League, creature data, evolutions and side missions.
+## Confirmed starters
+- LUNÌO → LUNAVRA → NOCTILUME (Buio/Folletto)
+- ROCCIÒLO → CRAGORNO → GEMMADRAGO (Terra/Roccia)
+- ELETTINO → SAETTIX → FULGARIS (Elettro)
 
 ## Current status
-This repository is the project workspace and documentation baseline. It is **not yet a playable ROM hack** and does not contain a compiled patch. The earlier title-only IPS preview changes the internal ROM title only; it does not add the new creatures or gameplay.
+This repository is a project workspace, not a finished playable ROM. The earlier title-preview IPS changes only the internal ROM title; it does not add maps, creatures, graphics or gameplay. Do not upload or redistribute the copyrighted base ROM; use a legally obtained matching base locally when a real patch is built.
 
-## Next technical milestones
-- Establish a compatible FireRed source/build environment.
-- Convert and validate front/back battle sprites, party icons and palettes.
-- Add species data, evolution methods and Pokédex entries.
-- Integrate maps, tilesets, characters, scripts and UI.
-- Build and test a patch against the correct clean FireRed base.
-
-Do not commit copyrighted ROM files or save files to this repository.
+## Validation
+Run `python tools/validate_project.py` to validate planning data. A successful check does not mean a ROM has been compiled.
