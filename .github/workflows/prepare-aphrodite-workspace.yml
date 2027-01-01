@@ -1,0 +1,59 @@
+name: Prepare APHRODITE FireRed Rev 1 source workspace
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "assets/starters/**"
+      - "data/starter_species.json"
+      - "tools/prepare_aphrodite_workspace.sh"
+      - ".github/workflows/prepare-aphrodite-workspace.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      GAME_VERSION: FIRERED
+      GAME_LANGUAGE: ENGLISH
+      GAME_REVISION: 1
+      MODERN: 0
+      COMPARE: 0
+    steps:
+      - name: Checkout APHRODITE project
+        uses: actions/checkout@v4
+      - name: Checkout official FireRed source
+        uses: actions/checkout@v4
+        with:
+          repository: pret/pokefirered
+          ref: master
+          path: upstream/pokefirered
+      - name: Checkout agbcc
+        uses: actions/checkout@v4
+        with:
+          repository: pret/agbcc
+          path: upstream/pokefirered/agbcc
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils-arm-none-eabi libpng-dev
+      - name: Build and install agbcc
+        working-directory: upstream/pokefirered/agbcc
+        run: |
+          ./build.sh
+          ./install.sh ../
+      - name: Assemble APHRODITE overlay workspace
+        run: bash tools/prepare_aphrodite_workspace.sh
+      - name: Compile clean FireRed Rev 1 baseline
+        working-directory: upstream/pokefirered
+        run: |
+          make -j2 firered_rev1
+          test -s pokefirered_rev1.gba
+          stat -c "Baseline ROM size: %s bytes" pokefirered_rev1.gba
+      - name: Report integration boundary
+        run: |
+          echo "Prepared a temporary source workspace and copied APHRODITE data/assets into it."
+          echo "The overlay is staged under upstream/pokefirered/aphrodite-project."
+          echo "No species tables or gameplay code are patched yet; the compiled ROM is still the clean upstream baseline."
