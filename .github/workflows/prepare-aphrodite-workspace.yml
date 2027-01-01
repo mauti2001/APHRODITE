@@ -16,6 +16,7 @@ on:
       - "tools/apply_aphrodite_starters.py"
       - "tools/apply_aphrodite_story.py"
       - "tools/apply_aphrodite_starter_graphics.py"
+      - "tools/verify_aphrodite_build.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
