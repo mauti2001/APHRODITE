@@ -6,7 +6,7 @@ on:
     paths:
       - "assets/starters/**"
       - "data/starter_species.json"
-      - "tools/prepare_aphrodite_workspace.sh"\n      - "tools/apply_fairy_type.py"
+      - "tools/prepare_aphrodite_workspace.sh"\n      - "tools/apply_fairy_type.py"\n      - ".github/workflows/prepare-aphrodite-workspace.yml"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
