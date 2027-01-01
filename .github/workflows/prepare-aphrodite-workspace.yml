@@ -1,4 +1,4 @@
-name: Prepare APHRODITE FireRed Rev 1 source workspace
+name: Build APHRODITE FireRed Rev 1
 
 on:
   workflow_dispatch:
@@ -6,14 +6,15 @@ on:
     paths:
       - "assets/starters/**"
       - "data/starter_species.json"
-      - "tools/prepare_aphrodite_workspace.sh"\n      - "tools/apply_fairy_type.py"\n      - ".github/workflows/prepare-aphrodite-workspace.yml"
+      - "tools/prepare_aphrodite_workspace.sh"
+      - "tools/apply_fairy_type.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
   contents: read
 
 jobs:
-  prepare:
+  build:
     runs-on: ubuntu-latest
     env:
       GAME_VERSION: FIRERED
@@ -24,7 +25,7 @@ jobs:
     steps:
       - name: Checkout APHRODITE project
         uses: actions/checkout@v4
-      - name: Checkout official FireRed source
+      - name: Checkout FireRed source
         uses: actions/checkout@v4
         with:
           repository: pret/pokefirered
@@ -44,16 +45,17 @@ jobs:
         run: |
           ./build.sh
           ./install.sh ../
-      - name: Assemble APHRODITE overlay workspace
+      - name: Assemble APHRODITE workspace
         run: bash tools/prepare_aphrodite_workspace.sh
-      - name: Apply APHRODITE Fairy type patch\n        run: python3 tools/apply_fairy_type.py\n      - name: Compile APHRODITE FireRed Rev 1 build
+      - name: Apply Fairy type patch
+        run: python3 tools/apply_fairy_type.py
+      - name: Compile FireRed Rev 1 with APHRODITE type changes
         working-directory: upstream/pokefirered
         run: |
           make -j2 firered_rev1
           test -s pokefirered_rev1.gba
-          stat -c "Baseline ROM size: %s bytes" pokefirered_rev1.gba
-      - name: Report integration boundary
+          stat -c "Compiled ROM size: %s bytes" pokefirered_rev1.gba
+      - name: Report scope
         run: |
-          echo "Prepared a temporary source workspace and copied APHRODITE data/assets into it."
-          echo "The overlay is staged under upstream/pokefirered/aphrodite-project."
-          echo "The Fairy type constants, matchup table, battle text, and TM palette slot are patched before compilation."\n          echo "Other APHRODITE species, graphics, and gameplay integrations remain incomplete."
+          echo "Fairy type source patch compiled if this workflow succeeds."
+          echo "Starter species and their complete battle data are not yet integrated."
