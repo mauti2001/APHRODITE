@@ -64,6 +64,11 @@ for species, stem in mapping.items():
         indexed.save(target / f"{view}.png", optimize=False)
         if view == "front":
             write_jasc(target / "normal.pal", palette)
+            # FireRed party/menu icons are 32x32 indexed PNGs. Derive a compact
+            # icon from the custom front sprite so the species slot no longer
+            # points at the original Charmander/Bulbasaur/Squirtle artwork.
+            icon = indexed.resize((32, 32), Image.Resampling.NEAREST)
+            icon.save(target / "icon.png", optimize=False)
     print(f"Staged {stem.upper()} front/back sprites for {species}.")
 
 print("Starter graphics staged. Evolution-line species and battle data remain pending.")
