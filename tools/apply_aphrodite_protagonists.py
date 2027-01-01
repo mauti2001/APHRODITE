@@ -11,10 +11,7 @@ def replace(source: Path, target: Path) -> None:
     with Image.open(target) as old:
         size = old.size
     rgba = rgba.resize(size, Image.Resampling.NEAREST)
-    # Convert RGB (Pillow requires RGB/L input for palette quantization).
-    # Reserve palette index 0 for transparent pixels.
-    rgb = Image.new("RGB, size, (0, 0, 0))
-    rgb.paste(rgba.convert("RGB"))
+    rgb = rgba.convert("RGB")
     palette = Image.new("P", (1, 1))
     colors = [(0,0,0),(255,255,255),(180,40,40),(220,170,70),
               (70,100,150),(70,140,90),(120,80,150),(170,120,90),
