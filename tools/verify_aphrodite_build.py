@@ -16,9 +16,8 @@ species = (root / "src/data/pokemon/species_info.h").read_text()
 for symbol, label in (("SPECIES_BULBASAUR", "LUNIO"),
                       ("SPECIES_SQUIRTLE", "ROCCIOLO"),
                       ("SPECIES_CHARMANDER", "ELETTINO")):
-    import re
-    match = re.search(rf'\\[{symbol}\\]\\s*=\\s*_\\("([^"]+)"\\)', names)
-    if not match or match.group(1) != label:
+    expected = f'[{symbol}] = _("{label}")'
+    if expected not in names:
         raise SystemExit(f"Starter name patch missing: {symbol} should be {label}")
     if label not in dialogue:
         raise SystemExit(f"Professor Oak dialogue missing {label}")
