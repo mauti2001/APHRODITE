@@ -14,6 +14,7 @@ on:
       - "tools/apply_aphrodite_protagonists.py"
       - "tools/apply_fairy_type.py"
       - "tools/apply_aphrodite_starters.py"
+      - "tools/apply_aphrodite_story.py"
       - "tools/apply_aphrodite_starter_graphics.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
@@ -64,6 +65,8 @@ jobs:
         run: python3 tools/apply_aphrodite_starters.py upstream/pokefirered
       - name: Apply APHRODITE starter battle sprites
         run: python3 tools/apply_aphrodite_starter_graphics.py upstream/pokefirered
+      - name: Apply APHRODITE opening story and dialogue
+        run: python3 tools/apply_aphrodite_story.py upstream/pokefirered
       - name: Apply Fairy type patch
         run: python3 tools/apply_fairy_type.py
       - name: Compile FireRed Rev 1 with APHRODITE changes
