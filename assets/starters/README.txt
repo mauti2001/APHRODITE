@@ -1,4 +1,4 @@
-APHRODITE evolution sprites: nine individual FRONT sprite candidates extracted from the approved concept sheet.
-Each has a 64x64 indexed PNG and a generic GBA 4bpp tiled binary.
-These are asset files only, not inserted into FireRed and not an IPS patch. Integration requires updating the FireRed source project's species data, sprite/palette tables and pointers, then building and testing a ROM.
-Back sprites are not included in this package; the concept sheet shows small back-view references, not sufficiently clean independent production sprites.
+APHRODITE - rear/back sprite draft assets
+
+Nine 64x64 transparent PNGs in evolution order: Lunio, Lunavra, Noctilume; Rocciolo, Cragorno, Gemmadrago; Elettino, Saettix, Fulgaris.
+These are draft rear views generated to match the current front sprite concepts. They are not yet converted to the exact FireRed 4bpp/LZ format or integrated into the game. Palette and in-game alignment still need validation.
