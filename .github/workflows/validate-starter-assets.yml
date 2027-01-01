@@ -1,0 +1,25 @@
+name: Validate APHRODITE starter assets
+
+on:
+  push:
+    paths:
+      - "assets/starters/**"
+      - "tools/validate_starter_assets.py"
+      - ".github/workflows/validate-starter-assets.yml"
+  pull_request:
+    paths:
+      - "assets/starters/**"
+      - "tools/validate_starter_assets.py"
+      - ".github/workflows/validate-starter-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate starter asset files
+        run: python3 tools/validate_starter_assets.py
