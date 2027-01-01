@@ -25,7 +25,7 @@ for symbol, label in (("SPECIES_BULBASAUR", "LUNIO"),
 
 for species_name in ("bulbasaur", "squirtle", "charmander"):
     folder = root / "graphics/pokemon" / species_name
-    for filename in ("front.png", "back.png"):
+    for filename in ("front.png", "back.png", "icon.png"):
         path = folder / filename
         if not path.is_file() or path.stat().st_size == 0:
             raise SystemExit(f"Starter sprite missing: {path}")
@@ -43,7 +43,7 @@ report = {
     "rom_size": rom.stat().st_size,
     "rom_sha256": hashlib.sha256(rom.read_bytes()).hexdigest(),
     "checks": checks,
-    "scope": "starter source tables and front/back sprite files verified before ROM upload; not emulator-tested"
+    "scope": "starter names, front/back sprites, and generated 32x32 party icon source files verified before ROM upload; palette appearance and emulator rendering not yet verified"
 }
 out = project / "APHRODITE_BUILD_VERIFICATION.json"
 out.write_text(json.dumps(report, indent=2) + "\n")
