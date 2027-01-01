@@ -39,10 +39,10 @@ def replace(source: Path, target: Path) -> None:
                                    (c+1)*source_cell_width, (r+1)*H)))
              for c in range(4)] for r in range(4)]
 
-    # APHRODITE sheet follows the common 4-row order:
-    # down/front, left profile, right profile, up/back.
-    # FireRed stores only west/left profile; the engine flips it for east/right.
-    front, left_profile, right_profile, back = rows
+    # APHRODITE source order is documented in assets/protagonists/README.txt:
+    # front, right profile, left profile, back. FireRed stores the west/left
+    # profile and flips it for east/right, so use the THIRD source row here.
+    front, right_profile, left_profile, back = rows
     # FireRed slots: 0 front idle, 1 back idle, 2 left idle,
     # 3/4 front walk, 5/6 back walk, 7/8 left walk.
     # Use the left-facing source row in all west-facing slots.
