@@ -6,7 +6,7 @@ on:
     paths:
       - "assets/starters/**"
       - "data/starter_species.json"
-      - "tools/prepare_aphrodite_workspace.sh"
+      - "tools/prepare_aphrodite_workspace.sh"\n      - "tools/apply_fairy_type.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
           ./install.sh ../
       - name: Assemble APHRODITE overlay workspace
         run: bash tools/prepare_aphrodite_workspace.sh
-      - name: Compile clean FireRed Rev 1 baseline
+      - name: Apply APHRODITE Fairy type patch\n        run: python3 tools/apply_fairy_type.py\n      - name: Compile APHRODITE FireRed Rev 1 build
         working-directory: upstream/pokefirered
         run: |
           make -j2 firered_rev1
@@ -56,4 +56,4 @@ jobs:
         run: |
           echo "Prepared a temporary source workspace and copied APHRODITE data/assets into it."
           echo "The overlay is staged under upstream/pokefirered/aphrodite-project."
-          echo "No species tables or gameplay code are patched yet; the compiled ROM is still the clean upstream baseline."
+          echo "The Fairy type constants, matchup table, battle text, and TM palette slot are patched before compilation."\n          echo "Other APHRODITE species, graphics, and gameplay integrations remain incomplete."
