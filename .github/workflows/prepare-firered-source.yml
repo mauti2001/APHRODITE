@@ -1,4 +1,4 @@
-name: Prepare FireRed Rev 1 source
+name: Build FireRed Rev 1 baseline
 
 on:
   workflow_dispatch:
@@ -11,8 +11,14 @@ permissions:
   contents: read
 
 jobs:
-  verify-upstream:
+  build-rev1:
     runs-on: ubuntu-latest
+    env:
+      GAME_VERSION: FIRERED
+      GAME_LANGUAGE: ENGLISH
+      GAME_REVISION: 1
+      MODERN: 0
+      COMPARE: 0
     steps:
       - name: Checkout APHRODITE project
         uses: actions/checkout@v4
@@ -24,15 +30,32 @@ jobs:
           ref: master
           path: upstream/pokefirered
 
-      - name: Verify the selected Rev 1 target exists
-        shell: bash
+      - name: Checkout agbcc compiler
+        uses: actions/checkout@v4
+        with:
+          repository: pret/agbcc
+          path: upstream/pokefirered/agbcc
+
+      - name: Install build dependencies
         run: |
-          set -euo pipefail
-          test -f upstream/pokefirered/Makefile
-          test -f upstream/pokefirered/config.mk
-          grep -q 'GAME_REVISION ?= 0' upstream/pokefirered/config.mk
-          grep -q 'BUILD_NAME  := $(BUILD_NAME)_rev1' upstream/pokefirered/config.mk
-          echo "Upstream FireRed source checked out."
-          echo "APHRODITE target: FireRed USA Rev 1 (BPRE)."
-          echo "Build target documented upstream: make firered_rev1."
-          echo "This job verifies source availability only; it does not build or modify a ROM."
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils-arm-none-eabi libpng-dev
+
+      - name: Build and install agbcc
+        working-directory: upstream/pokefirered/agbcc
+        run: |
+          ./build.sh
+          ./install.sh ../
+
+      - name: Compile FireRed USA Rev 1 baseline
+        working-directory: upstream/pokefirered
+        run: |
+          make -j2 firered_rev1
+          test -s pokefirered_rev1.gba
+          stat -c "Compiled baseline size: %s bytes" pokefirered_rev1.gba
+
+      - name: Report scope
+        run: |
+          echo "SUCCESS: official FireRed Rev 1 source compiled."
+          echo "This is an upstream baseline build, not yet the modified APHRODITE game."
+          echo "The ROM output remains in the temporary runner and is not published as an artifact."
