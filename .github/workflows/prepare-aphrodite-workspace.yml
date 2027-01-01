@@ -7,6 +7,7 @@ on:
       - "assets/starters/**"
       - "assets/World/**"
       - "tools/stage_aphrodite_world_art.py"
+      - "tools/convert_aphrodite_world_tiles.py"
       - "data/starter_species.json"
       - "tools/prepare_aphrodite_workspace.sh"
       - "tools/apply_fairy_type.py"
@@ -53,6 +54,8 @@ jobs:
         run: bash tools/prepare_aphrodite_workspace.sh
       - name: Stage APHRODITE world art reference
         run: python3 tools/stage_aphrodite_world_art.py upstream/pokefirered
+      - name: Convert APHRODITE world art to GBA 4bpp assets
+        run: python3 tools/convert_aphrodite_world_tiles.py upstream/pokefirered
       - name: Apply APHRODITE starter names
         run: python3 tools/apply_aphrodite_starters.py upstream/pokefirered
       - name: Apply APHRODITE starter battle sprites
