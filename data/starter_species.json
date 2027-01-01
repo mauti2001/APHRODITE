@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "project": "APHRODITE",
+  "status": "design_data_not_yet_inserted_into_a_rom",
+  "note": "These are project species records. They are not FireRed internal species IDs or compiled game data.",
+  "starters": [
+    {
+      "line": "LUNIO",
+      "choice": true,
+      "stages": [
+        {
+          "id": "APH001",
+          "name": "LUNÌO",
+          "stage": 1,
+          "types": [
+            "DARK",
+            "FAIRY"
+          ],
+          "evolves_to": "APH002",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/lunio_front.png",
+          "front_4bpp": "assets/starters/lunio_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH002",
+          "name": "LUNAVRA",
+          "stage": 2,
+          "types": [
+            "DARK",
+            "FAIRY"
+          ],
+          "evolves_from": "APH001",
+          "evolves_to": "APH003",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/lunavra_front.png",
+          "front_4bpp": "assets/starters/lunavra_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH003",
+          "name": "NOCTILUME",
+          "stage": 3,
+          "types": [
+            "DARK",
+            "FAIRY"
+          ],
+          "evolves_from": "APH002",
+          "mega_form": "MEGA_NOCTILUME",
+          "front_sprite": "assets/starters/noctilume_front.png",
+          "front_4bpp": "assets/starters/noctilume_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        }
+      ]
+    },
+    {
+      "line": "ROCCIOLO",
+      "choice": true,
+      "stages": [
+        {
+          "id": "APH004",
+          "name": "ROCCIÒLO",
+          "stage": 1,
+          "types": [
+            "GROUND",
+            "ROCK"
+          ],
+          "evolves_to": "APH005",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/rocciolo_front.png",
+          "front_4bpp": "assets/starters/rocciolo_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH005",
+          "name": "CRAGORNO",
+          "stage": 2,
+          "types": [
+            "GROUND",
+            "ROCK"
+          ],
+          "evolves_from": "APH004",
+          "evolves_to": "APH006",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/cragorno_front.png",
+          "front_4bpp": "assets/starters/cragorno_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH006",
+          "name": "GEMMADRAGO",
+          "stage": 3,
+          "types": [
+            "GROUND",
+            "ROCK"
+          ],
+          "evolves_from": "APH005",
+          "mega_form": "MEGA_GEMMADRAGO",
+          "front_sprite": "assets/starters/gemmadrago_front.png",
+          "front_4bpp": "assets/starters/gemmadrago_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        }
+      ]
+    },
+    {
+      "line": "ELETTINO",
+      "choice": true,
+      "stages": [
+        {
+          "id": "APH007",
+          "name": "ELETTINO",
+          "stage": 1,
+          "types": [
+            "ELECTRIC"
+          ],
+          "evolves_to": "APH008",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/elettino_front.png",
+          "front_4bpp": "assets/starters/elettino_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH008",
+          "name": "SAETTIX",
+          "stage": 2,
+          "types": [
+            "ELECTRIC"
+          ],
+          "evolves_from": "APH007",
+          "evolves_to": "APH009",
+          "evolution": {
+            "method": "LEVEL",
+            "level": null
+          },
+          "front_sprite": "assets/starters/saettix_front.png",
+          "front_4bpp": "assets/starters/saettix_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        },
+        {
+          "id": "APH009",
+          "name": "FULGARIS",
+          "stage": 3,
+          "types": [
+            "ELECTRIC"
+          ],
+          "evolves_from": "APH008",
+          "mega_form": "MEGA_FULGARIS",
+          "front_sprite": "assets/starters/fulgaris_front.png",
+          "front_4bpp": "assets/starters/fulgaris_front_4bpp.bin",
+          "back_sprite": null,
+          "stats": null,
+          "abilities": [],
+          "learnset": [],
+          "status": "art_candidate_stats_and_back_sprite_needed"
+        }
+      ]
+    }
+  ],
+  "mega_forms": [
+    {
+      "id": "MEGA_NOCTILUME",
+      "base": "APH003",
+      "status": "design_and_data_pending"
+    },
+    {
+      "id": "MEGA_GEMMADRAGO",
+      "base": "APH006",
+      "status": "design_and_data_pending"
+    },
+    {
+      "id": "MEGA_FULGARIS",
+      "base": "APH009",
+      "status": "design_and_data_pending"
+    }
+  ]
+}
