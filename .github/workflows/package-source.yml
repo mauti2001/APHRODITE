@@ -19,13 +19,11 @@ jobs:
           fetch-depth: 0
       - name: Create source archive
         run: |
-          zip -r APHRODITE-source-and-plan.zip . \
-            -x ".git/*" \
-            -x "APHRODITE-source-and-plan.zip"
+          zip -r /tmp/APHRODITE-source-and-plan.zip . -x "./.git/*"
       - name: Upload source archive
         uses: actions/upload-artifact@v4
         with:
           name: APHRODITE-source-and-plan
-          path: APHRODITE-source-and-plan.zip
+          path: /tmp/APHRODITE-source-and-plan.zip
           if-no-files-found: error
           retention-days: 30
