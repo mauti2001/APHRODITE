@@ -1,31 +1,31 @@
-# Base ROM verification
+# Base ROM verification — revision mismatch
 
-The user-provided file was inspected locally.
+Two different FireRed revisions have been identified. Do not configure or build APHRODITE against one until the intended base is confirmed.
 
-- File name: `Pokemon-FireRed(1).gba`
+## ROM file uploaded to this conversation
+
+- File: `Pokemon-FireRed(1).gba`
 - Size: 16,777,216 bytes (16 MiB)
-- Internal title: `POKEMON FIRE`
-- Game code: `BPRE`
-- Maker code: `01`
-- ROM revision byte: `1`
-- SHA-1: `dd5945db9b930750cb39d00c84da8571feebf417`
+- SHA-1 (computed from the uploaded file): `dd5945db9b930750cb39d00c84da8571feebf417`
 - SHA-256: `729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059`
+- Matching upstream target: FireRed Rev 1 (`pokefirered_rev1.gba`)
 
-The SHA-1 exactly matches the FireRed revision 1 image identified by the upstream `pret/pokefirered` decompilation project. This is a strong compatibility match for the English FireRed Rev 1 target.
+## SHA-1 supplied separately by the user
 
-## What this confirms
+- SHA-1: `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`
+- Matching upstream target: FireRed Rev 0 (`pokefirered.gba`)
 
-- The supplied ROM is a FireRed BPRE revision 1 image.
-- The intended upstream decompilation target is `pokefirered_rev1.gba`.
-- The project can now target the correct revision instead of guessing between revisions.
+The upstream `pret/pokefirered` README and `firered.sha1` identify the latter as Rev 0, while `firered_rev1.sha1` identifies the uploaded file's SHA-1 as Rev 1.
 
-## What this does not mean
+## Decision required before implementation
 
-- No gameplay changes have been applied to the ROM.
-- No new Pokémon, maps, evolutions, Mega Evolutions, characters, or graphics have been inserted.
-- This repository still contains APHRODITE design/data files, not a complete FireRed source tree or a compiled playable hack.
-- The original ROM must remain private and must not be committed to this repository.
+The uploaded ROM is Rev 1, but the separately supplied SHA-1 is Rev 0. These cannot be treated as the same base. To avoid a mismatched build, choose one:
+1. Keep the uploaded ROM and target Rev 1; or
+2. Use a Rev 0 base ROM whose computed SHA-1 is `41cb23d8dccc8ebd7c649cd8fbb58eeace6e2fdc`.
 
-## Next technical step
+## Current implementation status
 
-Bring the matching `pret/pokefirered` source tree into a development environment, configure its base-ROM verification against the user's own Rev 1 copy, then implement APHRODITE changes in source files and build/test the resulting ROM. The upstream project documents its source build and the Rev 1 target in its README and INSTALL guide.
+- No changes have been applied to a playable ROM.
+- No FireRed source tree has been imported into this repository.
+- The APHRODITE repository contains design documents and starter planning data only.
+- Do not upload the original ROM to GitHub. Keep it private.
