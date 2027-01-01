@@ -5,11 +5,13 @@ on:
   push:
     paths:
       - "assets/starters/**"
+      - "assets/protagonists/**"
       - "assets/World/**"
       - "tools/stage_aphrodite_world_art.py"
       - "tools/convert_aphrodite_world_tiles.py"
       - "data/starter_species.json"
       - "tools/prepare_aphrodite_workspace.sh"
+      - "tools/apply_aphrodite_protagonists.py"
       - "tools/apply_fairy_type.py"
       - "tools/apply_aphrodite_starters.py"
       - "tools/apply_aphrodite_starter_graphics.py"
