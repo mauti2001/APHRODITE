@@ -29,10 +29,14 @@ def replace(source: Path, target: Path) -> None:
             raise SystemExit(f"Unexpected FireRed target format: {old.size} {old.mode}")
         palette_image = old.copy()
         transparency_index = int(old.info.get("transparency", 0))
-    if sheet.size != (64, 128):
-        raise SystemExit(f"Expected 64x128 APHRODITE sheet, got {sheet.size}")
+    if sheet.height != 128 or sheet.width not in (32, 64):
+        raise SystemExit(f"Expected a 4x4 APHRODITE sheet 32x128 or 64x128, got {sheet.size}")
 
-    rows = [[fit_frame(sheet.crop((c*W, r*H, (c+1)*W, (r+1)*H)))
+    # The male source is 32px wide (8px per cell); the female source is
+    # 64px wide (16px per cell). Normalize both into the same 16x32 GBA frames.
+    source_cell_width = sheet.width // 4
+    rows = [[fit_frame(sheet.crop((c*source_cell_width, r*H,
+                                   (c+1)*source_cell_width, (r+1)*H)))
              for c in range(4)] for r in range(4)]
 
     # APHRODITE sheet follows the common 4-row order:
@@ -67,7 +71,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE: corrected left/right profile row and enlarged player within native GBA frame.")
+    print("APHRODITE: normalized male/female sprite sheets and enlarged player within native GBA frames.")
 
 if __name__ == "__main__":
     main()
