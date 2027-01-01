@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Convert APHRODITE's 2x4 overworld sheet into FireRed's 9-frame strip."""
+"""Build a safe FireRed 9-cell player strip from APHRODITE artwork.
+
+The current APHRODITE source sheets are 32x128, but their frame order and
+animation mapping are not yet authored to match FireRed's 3x3 object-event
+animation. Until that mapping is defined, use one complete 16x32 pose in all
+nine slots. This avoids combining unrelated poses and prevents visual tearing.
+"""
 from pathlib import Path
 from PIL import Image
 
@@ -9,40 +15,30 @@ def replace(source: Path, target: Path) -> None:
     with Image.open(source) as im:
         sheet = im.convert("RGBA")
     with Image.open(target) as old:
-        target_size = old.size
+        if old.size != (144, 32):
+            raise SystemExit(f"Expected FireRed target 144x32, got {old.size}")
+        if old.mode != "P":
+            raise SystemExit(f"Expected indexed FireRed palette, got {old.mode}")
+        palette_image = old.copy()
+        transparency_index = old.info.get("transparency", 0)
     if sheet.size != (32, 128):
         raise SystemExit(f"Expected APHRODITE sheet 32x128, got {sheet.size}")
-    if target_size != (144, 32):
-        raise SystemExit(f"Expected FireRed target sheet 144x32, got {target_size}")
 
-    # The source is eight independent 16x32 frames in a 2-column x 4-row grid.
-    # Never resize a 32x32 pair: that merges two people/poses into one frame.
-    frames = []
-    for row in range(4):
-        for col in range(2):
-            frames.append(sheet.crop((col * 16, row * 32,
-                                      (col + 1) * 16, (row + 1) * 32)))
-    # FireRed's strip has nine 16x32 cells. Keep all eight source cells intact
-    # and repeat the first cell for the ninth slot.
-    order = [0, 1, 2, 3, 4, 5, 6, 7, 0]
-    out = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
-    for i, frame_index in enumerate(order):
-        out.alpha_composite(frames[frame_index], (i * 16, 0))
+    # Take one intact 16x32 cell. Do not resize or combine neighboring cells.
+    pose = sheet.crop((0, 0, 16, 32))
+    strip = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
+    for frame in range(9):
+        strip.alpha_composite(pose, (frame * 16, 0))
 
-    # Indexed 4bpp-compatible image; preserve transparency as palette index 0.
-    opaque = out.convert("RGB")
-    indexed = opaque.quantize(colors=15, method=Image.Quantize.MEDIANCUT,
-                              dither=Image.Dither.NONE)
-    # Shift opaque palette indices by one, reserving index 0 for transparency.
-    pal = indexed.getpalette()[:45]
-    shifted = [0, 0, 0] + pal + [0] * (768 - 3 - len(pal))
-    indexed.putpalette(shifted)
-    pixels = indexed.point(lambda value: value + 1)
-    pixels.paste(0, mask=out.getchannel("A").point(
-        lambda alpha: 255 if alpha < 128 else 0))
-    pixels.info["transparency"] = 0
+    # Match the exact palette used by the original FireRed player graphic.
+    rgb = strip.convert("RGB")
+    indexed = rgb.quantize(palette=palette_image, dither=Image.Dither.NONE)
+    alpha = strip.getchannel("A")
+    indexed.paste(int(transparency_index), mask=alpha.point(
+        lambda value: 255 if value < 128 else 0))
+    indexed.info["transparency"] = int(transparency_index)
     target.parent.mkdir(parents=True, exist_ok=True)
-    pixels.save(target, optimize=True)
+    indexed.save(target, optimize=True)
 
 def main() -> None:
     import sys
@@ -52,7 +48,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_fire_red_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE 2x4 protagonist frames converted to FireRed 9-frame strips.")
+    print("APHRODITE player graphics rebuilt as stable FireRed 9-frame strips.")
 
 if __name__ == "__main__":
     main()
