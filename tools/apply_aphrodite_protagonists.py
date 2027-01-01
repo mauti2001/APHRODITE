@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Build a safe FireRed 9-cell player strip from APHRODITE artwork.
-
-The current APHRODITE source sheets are 32x128, but their frame order and
-animation mapping are not yet authored to match FireRed's 3x3 object-event
-animation. Until that mapping is defined, use one complete 16x32 pose in all
-nine slots. This avoids combining unrelated poses and prevents visual tearing.
-"""
+"""Convert APHRODITE's 2x4 player sheet to FireRed's directional walk layout."""
 from pathlib import Path
 from PIL import Image
 
@@ -15,29 +9,40 @@ def replace(source: Path, target: Path) -> None:
     with Image.open(source) as im:
         sheet = im.convert("RGBA")
     with Image.open(target) as old:
-        if old.size != (144, 32):
-            raise SystemExit(f"Expected FireRed target 144x32, got {old.size}")
-        if old.mode != "P":
-            raise SystemExit(f"Expected indexed FireRed palette, got {old.mode}")
+        if old.size != (144, 32) or old.mode != "P":
+            raise SystemExit(f"Unexpected FireRed target format: {old.size} {old.mode}")
         palette_image = old.copy()
-        transparency_index = old.info.get("transparency", 0)
+        transparency_index = int(old.info.get("transparency", 0))
     if sheet.size != (32, 128):
-        raise SystemExit(f"Expected APHRODITE sheet 32x128, got {sheet.size}")
+        raise SystemExit(f"Expected 32x128 source sheet, got {sheet.size}")
 
-    # Take one intact 16x32 cell. Do not resize or combine neighboring cells.
-    pose = sheet.crop((0, 0, 16, 32))
+    # Source sheet: 2 columns x 4 rows, each cell 16x32.
+    cells = []
+    for row in range(4):
+        for col in range(2):
+            cells.append(sheet.crop((col * 16, row * 32,
+                                     (col + 1) * 16, (row + 1) * 32)))
+
+    # FireRed RedGreenNormal animation indices:
+    # 0=face south, 1=face north, 2=face west;
+    # 3/4=walk south, 5/6=walk north, 7/8=walk west.
+    # The APHRODITE sheet stores two walking poses per direction in row pairs.
+    # Use each direction's first pose as its idle frame and alternate both
+    # poses while moving. East is mirrored by FireRed's native animation.
+    order = [cells[0], cells[2], cells[4],
+             cells[0], cells[1],
+             cells[2], cells[3],
+             cells[4], cells[5]]
     strip = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
-    for frame in range(9):
-        strip.alpha_composite(pose, (frame * 16, 0))
+    for i, frame in enumerate(order):
+        strip.alpha_composite(frame, (i * 16, 0))
 
-    # Match the exact palette used by the original FireRed player graphic.
-    rgb = strip.convert("RGB")
-    indexed = rgb.quantize(palette=palette_image, dither=Image.Dither.NONE)
+    indexed = strip.convert("RGB").quantize(
+        palette=palette_image, dither=Image.Dither.NONE)
     alpha = strip.getchannel("A")
-    indexed.paste(int(transparency_index), mask=alpha.point(
+    indexed.paste(transparency_index, mask=alpha.point(
         lambda value: 255 if value < 128 else 0))
-    indexed.info["transparency"] = int(transparency_index)
-    target.parent.mkdir(parents=True, exist_ok=True)
+    indexed.info["transparency"] = transparency_index
     indexed.save(target, optimize=True)
 
 def main() -> None:
@@ -48,7 +53,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_fire_red_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE player graphics rebuilt as stable FireRed 9-frame strips.")
+    print("APHRODITE directional walking frames mapped to FireRed animation indices.")
 
 if __name__ == "__main__":
     main()
