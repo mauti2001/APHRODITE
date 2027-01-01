@@ -8,6 +8,7 @@ on:
       - "data/starter_species.json"
       - "tools/prepare_aphrodite_workspace.sh"
       - "tools/apply_fairy_type.py"
+      - "tools/apply_aphrodite_starters.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
