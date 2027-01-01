@@ -59,3 +59,5 @@ jobs:
         run: |
           echo "Fairy type source patch compiled if this workflow succeeds."
           echo "Starter species and their complete battle data are not yet integrated."
+
+# Rebuild trigger: publish the verified ROM as a downloadable artifact.
