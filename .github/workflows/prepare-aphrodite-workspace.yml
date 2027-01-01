@@ -9,6 +9,7 @@ on:
       - "tools/prepare_aphrodite_workspace.sh"
       - "tools/apply_fairy_type.py"
       - "tools/apply_aphrodite_starters.py"
+      - "tools/apply_aphrodite_starter_graphics.py"
       - ".github/workflows/prepare-aphrodite-workspace.yml"
 
 permissions:
@@ -50,6 +51,8 @@ jobs:
         run: bash tools/prepare_aphrodite_workspace.sh
       - name: Apply APHRODITE starter names
         run: python3 tools/apply_aphrodite_starters.py upstream/pokefirered
+      - name: Apply APHRODITE starter battle sprites
+        run: python3 tools/apply_aphrodite_starter_graphics.py upstream/pokefirered
       - name: Apply Fairy type patch
         run: python3 tools/apply_fairy_type.py
       - name: Compile FireRed Rev 1 with APHRODITE type changes
@@ -69,6 +72,7 @@ jobs:
       - name: Report scope
         run: |
           echo "Fairy type source patch compiled if this workflow succeeds."
-          echo "Three starter front/back graphics and palettes were staged for the existing starter slots."\n          echo "Evolution-line species and complete battle data are not yet integrated."
+          echo "Starter graphics staging step executed for the three existing starter slots."
+          echo "Evolution-line species and complete battle data are not yet integrated."
 
 # Rebuild trigger: publish the verified ROM as a downloadable artifact.
