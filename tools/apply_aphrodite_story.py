@@ -7,8 +7,10 @@ import sys
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 lab_text = root / "data/maps/PalletTown_ProfessorOaksLab/text.inc"
 town_text = root / "data/maps/PalletTown/text.inc"
+route_text = root / "data/maps/Route1/text.inc"
+viridian_text = root / "data/maps/ViridianCity/text.inc"
 
-for path in (lab_text, town_text):
+for path in (lab_text, town_text, route_text, viridian_text):
     if not path.is_file():
         raise SystemExit(f"Required FireRed text file missing: {path}")
 
@@ -21,6 +23,8 @@ def replace_label(source: str, label: str, body: str) -> str:
 
 lab = lab_text.read_text()
 town = town_text.read_text()
+route = route_text.read_text()
+viridian = viridian_text.read_text()
 
 # First encounter in the tall grass: introduce the strange lights and Orion's research.
 town = replace_label(town, "PalletTown_Text_OakDontGoOut", r'''
@@ -82,7 +86,76 @@ lab = replace_label(lab, "PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWi
     .string "Le nove luci sono solo l'inizio.\n"
     .string "La verità ti attende oltre il villaggio.$"''')
 
-# Change visible professor references in these two map text files only.
+
+# Extend the opening chapter beyond the lab: Route 1 and the first city now
+# introduce the nine kingdoms, the first crystal and the Chaos Order.
+route = replace_label(route, "Route1_Text_WorkAtPokeMartTakeSample", r'''
+    .string "Benvenuto sulla Via del Primo Regno.\p"
+    .string "Da quando nove luci sono apparse\n"
+    .string "nel cielo, il bosco e cambiato.\p"
+    .string "Il Professor Orion cerca qualcuno\n"
+    .string "che sappia interpretare i segni.\p"
+    .string "Tieni: questa pozione ti servira!
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+route_text.write_text(route)
+viridian_text.write_text(viridian)
+print("APHRODITE opening chapter, Route 1 and first kingdom dialogue applied.")
+'')
+route = replace_label(route, "Route1_Text_ComeSeeUsIfYouNeedPokeBalls", r'''
+    .string "Si dice che una maschera nera\n"
+    .string "sia stata vista vicino al bosco.\p"
+    .string "Portava inciso un simbolo: ZERO.
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+print("APHRODITE opening story scene and starter dialogue applied.")
+'')
+route = replace_label(route, "Route1_Text_RouteSign", r'''
+    .string "PERCORSO DEL PRIMO REGNO\n"
+    .string "VILLAGGIO INIZIALE - ROMA
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+print("APHRODITE opening story scene and starter dialogue applied.")
+'')
+viridian = replace_label(viridian, "ViridianCity_Text_CitySign", r'''
+    .string "ROMA - PRIMO REGNO\n"
+    .string "La citta delle antiche rovine
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+print("APHRODITE opening story scene and starter dialogue applied.")
+'')
+viridian = replace_label(viridian, "ViridianCity_Text_CanCarryMonsAnywhere", r'''
+    .string "Le creature sentono i Cristalli\n"
+    .string "Primordiali anche da lontano.\p"
+    .string "Da quando sono apparse le nove\n"
+    .string "luci, nessuno si sente al sicuro.
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+print("APHRODITE opening story scene and starter dialogue applied.")
+'')
+viridian = replace_label(viridian, "ViridianCity_Text_GymClosedWonderWhoLeaderIs", r'''
+    .string "La sfida del Primo Regno e\n"
+    .string "sospesa per ordine delle autorita.\p"
+    .string "Qualcuno ha trovato un simbolo\n"
+    .string "misterioso vicino all'edificio.
+lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
+lab_text.write_text(lab)
+town_text.write_text(town)
+print("APHRODITE opening story scene and starter dialogue applied.")
+'')
+
+# Change visible professor references in these map text files only.
 lab = lab.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
 town = town.replace("OAK:", "ORION:").replace("PROF. OAK", "PROFESSOR ORION")
 lab_text.write_text(lab)
