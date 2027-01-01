@@ -31,7 +31,7 @@ jobs:
           test -f upstream/pokefirered/Makefile
           test -f upstream/pokefirered/config.mk
           grep -q 'GAME_REVISION ?= 0' upstream/pokefirered/config.mk
-          grep -q 'BUILD_NAME := $(BUILD_NAME)_rev1' upstream/pokefirered/config.mk
+          grep -q 'BUILD_NAME  := $(BUILD_NAME)_rev1' upstream/pokefirered/config.mk
           echo "Upstream FireRed source checked out."
           echo "APHRODITE target: FireRed USA Rev 1 (BPRE)."
           echo "Build target documented upstream: make firered_rev1."
