@@ -17,7 +17,7 @@ for symbol, label in (("SPECIES_BULBASAUR", "LUNIO"),
                       ("SPECIES_SQUIRTLE", "ROCCIOLO"),
                       ("SPECIES_CHARMANDER", "ELETTINO")):
     import re
-    match = re.search(rf"\[{symbol}\]\s*=\s*_\("([^"]+)"\)", names)
+    match = re.search(rf'\\[{symbol}\\]\\s*=\\s*_\\("([^"]+)"\\)', names)
     if not match or match.group(1) != label:
         raise SystemExit(f"Starter name patch missing: {symbol} should be {label}")
     if label not in dialogue:
