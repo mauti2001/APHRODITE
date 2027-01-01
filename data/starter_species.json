@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "APHRODITE",
   "status": "design_data_not_yet_inserted_into_a_rom",
-  "note": "These are project species records. They are not FireRed internal species IDs or compiled game data.",
+  "note": "Stats, abilities, evolution levels and learnsets are APHRODITE design data. Fairy Wind, Dazzling Gleam, Dark Pulse, Discharge and Stone Edge may require move additions to FireRed. These records are not yet wired into FireRed's compiled species tables.",
   "starters": [
     {
       "line": "LUNIO",
@@ -19,15 +19,62 @@
           "evolves_to": "APH002",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 16
           },
           "front_sprite": "assets/starters/lunio_front.png",
           "front_4bpp": "assets/starters/lunio_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 45,
+            "ATTACK": 48,
+            "DEFENSE": 45,
+            "SP_ATTACK": 65,
+            "SP_DEFENSE": 55,
+            "SPEED": 62
+          },
+          "abilities": [
+            "Synchronize",
+            "Keen Eye"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Tackle"
+            },
+            {
+              "level": 1,
+              "move": "Leer"
+            },
+            {
+              "level": 5,
+              "move": "Bite"
+            },
+            {
+              "level": 9,
+              "move": "Fairy Wind"
+            },
+            {
+              "level": 13,
+              "move": "Quick Attack"
+            },
+            {
+              "level": 17,
+              "move": "Confusion"
+            },
+            {
+              "level": 21,
+              "move": "Moonlight"
+            },
+            {
+              "level": 25,
+              "move": "Crunch"
+            },
+            {
+              "level": 29,
+              "move": "Dazzling Gleam"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH002",
@@ -41,15 +88,62 @@
           "evolves_to": "APH003",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 36
           },
           "front_sprite": "assets/starters/lunavra_front.png",
           "front_4bpp": "assets/starters/lunavra_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 60,
+            "ATTACK": 62,
+            "DEFENSE": 58,
+            "SP_ATTACK": 82,
+            "SP_DEFENSE": 70,
+            "SPEED": 78
+          },
+          "abilities": [
+            "Synchronize",
+            "Keen Eye"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Tackle"
+            },
+            {
+              "level": 1,
+              "move": "Leer"
+            },
+            {
+              "level": 5,
+              "move": "Bite"
+            },
+            {
+              "level": 9,
+              "move": "Fairy Wind"
+            },
+            {
+              "level": 13,
+              "move": "Quick Attack"
+            },
+            {
+              "level": 17,
+              "move": "Confusion"
+            },
+            {
+              "level": 23,
+              "move": "Moonlight"
+            },
+            {
+              "level": 29,
+              "move": "Crunch"
+            },
+            {
+              "level": 35,
+              "move": "Dazzling Gleam"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH003",
@@ -64,10 +158,49 @@
           "front_sprite": "assets/starters/noctilume_front.png",
           "front_4bpp": "assets/starters/noctilume_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 78,
+            "ATTACK": 78,
+            "DEFENSE": 75,
+            "SP_ATTACK": 110,
+            "SP_DEFENSE": 92,
+            "SPEED": 97
+          },
+          "abilities": [
+            "Pressure",
+            "Synchronize"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Bite"
+            },
+            {
+              "level": 1,
+              "move": "Confusion"
+            },
+            {
+              "level": 1,
+              "move": "Moonlight"
+            },
+            {
+              "level": 1,
+              "move": "Dazzling Gleam"
+            },
+            {
+              "level": 37,
+              "move": "Shadow Ball"
+            },
+            {
+              "level": 44,
+              "move": "Psychic"
+            },
+            {
+              "level": 51,
+              "move": "Dark Pulse"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         }
       ]
     },
@@ -86,15 +219,58 @@
           "evolves_to": "APH005",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 16
           },
           "front_sprite": "assets/starters/rocciolo_front.png",
           "front_4bpp": "assets/starters/rocciolo_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 55,
+            "ATTACK": 70,
+            "DEFENSE": 75,
+            "SP_ATTACK": 35,
+            "SP_DEFENSE": 50,
+            "SPEED": 35
+          },
+          "abilities": [
+            "Rock Head",
+            "Sturdy"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Tackle"
+            },
+            {
+              "level": 1,
+              "move": "Harden"
+            },
+            {
+              "level": 5,
+              "move": "Rock Throw"
+            },
+            {
+              "level": 9,
+              "move": "Mud-Slap"
+            },
+            {
+              "level": 13,
+              "move": "Magnitude"
+            },
+            {
+              "level": 17,
+              "move": "Rock Tomb"
+            },
+            {
+              "level": 21,
+              "move": "Take Down"
+            },
+            {
+              "level": 25,
+              "move": "Rock Slide"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH005",
@@ -108,15 +284,58 @@
           "evolves_to": "APH006",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 36
           },
           "front_sprite": "assets/starters/cragorno_front.png",
           "front_4bpp": "assets/starters/cragorno_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 72,
+            "ATTACK": 92,
+            "DEFENSE": 98,
+            "SP_ATTACK": 45,
+            "SP_DEFENSE": 65,
+            "SPEED": 48
+          },
+          "abilities": [
+            "Rock Head",
+            "Sturdy"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Tackle"
+            },
+            {
+              "level": 1,
+              "move": "Harden"
+            },
+            {
+              "level": 5,
+              "move": "Rock Throw"
+            },
+            {
+              "level": 9,
+              "move": "Mud-Slap"
+            },
+            {
+              "level": 13,
+              "move": "Magnitude"
+            },
+            {
+              "level": 17,
+              "move": "Rock Tomb"
+            },
+            {
+              "level": 25,
+              "move": "Take Down"
+            },
+            {
+              "level": 33,
+              "move": "Rock Slide"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH006",
@@ -131,10 +350,45 @@
           "front_sprite": "assets/starters/gemmadrago_front.png",
           "front_4bpp": "assets/starters/gemmadrago_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 95,
+            "ATTACK": 125,
+            "DEFENSE": 125,
+            "SP_ATTACK": 60,
+            "SP_DEFENSE": 82,
+            "SPEED": 58
+          },
+          "abilities": [
+            "Rock Head",
+            "Sturdy"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Rock Throw"
+            },
+            {
+              "level": 1,
+              "move": "Magnitude"
+            },
+            {
+              "level": 1,
+              "move": "Rock Slide"
+            },
+            {
+              "level": 1,
+              "move": "Earthquake"
+            },
+            {
+              "level": 40,
+              "move": "Double-Edge"
+            },
+            {
+              "level": 48,
+              "move": "Stone Edge"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         }
       ]
     },
@@ -152,15 +406,58 @@
           "evolves_to": "APH008",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 16
           },
           "front_sprite": "assets/starters/elettino_front.png",
           "front_4bpp": "assets/starters/elettino_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 42,
+            "ATTACK": 48,
+            "DEFENSE": 40,
+            "SP_ATTACK": 60,
+            "SP_DEFENSE": 48,
+            "SPEED": 72
+          },
+          "abilities": [
+            "Static",
+            "Lightning Rod"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Thunder Shock"
+            },
+            {
+              "level": 1,
+              "move": "Growl"
+            },
+            {
+              "level": 5,
+              "move": "Quick Attack"
+            },
+            {
+              "level": 9,
+              "move": "Thunder Wave"
+            },
+            {
+              "level": 13,
+              "move": "Spark"
+            },
+            {
+              "level": 17,
+              "move": "Swift"
+            },
+            {
+              "level": 21,
+              "move": "Thunderbolt"
+            },
+            {
+              "level": 25,
+              "move": "Agility"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH008",
@@ -173,15 +470,58 @@
           "evolves_to": "APH009",
           "evolution": {
             "method": "LEVEL",
-            "level": null
+            "level": 36
           },
           "front_sprite": "assets/starters/saettix_front.png",
           "front_4bpp": "assets/starters/saettix_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 58,
+            "ATTACK": 68,
+            "DEFENSE": 55,
+            "SP_ATTACK": 82,
+            "SP_DEFENSE": 65,
+            "SPEED": 102
+          },
+          "abilities": [
+            "Static",
+            "Lightning Rod"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Thunder Shock"
+            },
+            {
+              "level": 1,
+              "move": "Growl"
+            },
+            {
+              "level": 5,
+              "move": "Quick Attack"
+            },
+            {
+              "level": 9,
+              "move": "Thunder Wave"
+            },
+            {
+              "level": 13,
+              "move": "Spark"
+            },
+            {
+              "level": 17,
+              "move": "Swift"
+            },
+            {
+              "level": 23,
+              "move": "Thunderbolt"
+            },
+            {
+              "level": 31,
+              "move": "Agility"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         },
         {
           "id": "APH009",
@@ -195,10 +535,49 @@
           "front_sprite": "assets/starters/fulgaris_front.png",
           "front_4bpp": "assets/starters/fulgaris_front_4bpp.bin",
           "back_sprite": null,
-          "stats": null,
-          "abilities": [],
-          "learnset": [],
-          "status": "art_candidate_stats_and_back_sprite_needed"
+          "stats": {
+            "HP": 75,
+            "ATTACK": 88,
+            "DEFENSE": 72,
+            "SP_ATTACK": 112,
+            "SP_DEFENSE": 82,
+            "SPEED": 121
+          },
+          "abilities": [
+            "Static",
+            "Lightning Rod"
+          ],
+          "learnset": [
+            {
+              "level": 1,
+              "move": "Thunderbolt"
+            },
+            {
+              "level": 1,
+              "move": "Agility"
+            },
+            {
+              "level": 1,
+              "move": "Thunder Wave"
+            },
+            {
+              "level": 1,
+              "move": "Swift"
+            },
+            {
+              "level": 40,
+              "move": "Discharge"
+            },
+            {
+              "level": 48,
+              "move": "Thunder"
+            },
+            {
+              "level": 55,
+              "move": "Light Screen"
+            }
+          ],
+          "status": "design_data_complete_engine_integration_pending"
         }
       ]
     }
@@ -207,17 +586,55 @@
     {
       "id": "MEGA_NOCTILUME",
       "base": "APH003",
-      "status": "design_and_data_pending"
+      "types": [
+        "DARK",
+        "FAIRY"
+      ],
+      "stats": {
+        "hp": 78,
+        "attack": 98,
+        "defense": 85,
+        "sp_attack": 145,
+        "sp_defense": 112,
+        "speed": 117
+      },
+      "ability": "Magic Guard",
+      "status": "design_data_complete_custom_mega_engine_integration_pending"
     },
     {
       "id": "MEGA_GEMMADRAGO",
       "base": "APH006",
-      "status": "design_and_data_pending"
+      "types": [
+        "GROUND",
+        "ROCK"
+      ],
+      "stats": {
+        "hp": 95,
+        "attack": 155,
+        "defense": 155,
+        "sp_attack": 70,
+        "sp_defense": 102,
+        "speed": 73
+      },
+      "ability": "Solid Rock",
+      "status": "design_data_complete_custom_mega_engine_integration_pending"
     },
     {
       "id": "MEGA_FULGARIS",
       "base": "APH009",
-      "status": "design_and_data_pending"
+      "types": [
+        "ELECTRIC"
+      ],
+      "stats": {
+        "hp": 75,
+        "attack": 108,
+        "defense": 82,
+        "sp_attack": 145,
+        "sp_defense": 102,
+        "speed": 138
+      },
+      "ability": "Motor Drive",
+      "status": "design_data_complete_custom_mega_engine_integration_pending"
     }
   ]
 }
