@@ -58,6 +58,13 @@ edit(
 
 edit(
     "src/battle_message.c",
+    'const u8 gText_ADarkMove[] = _("a DARK move");',
+    'const u8 gText_ADarkMove[] = _("a DARK move");\\nconst u8 gText_AFairyMove[] = _("a FAIRY move");',
+    "Fairy move text"
+)
+
+edit(
+    "src/battle_message.c",
     "    [TYPE_DARK]     = gText_ADarkMove\n};",
     "    [TYPE_DARK]     = gText_ADarkMove,\n    [TYPE_FAIRY]    = gText_AFairyMove\n};",
     "Fairy move grammar"
