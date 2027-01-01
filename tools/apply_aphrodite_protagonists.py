@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert APHRODITE's vertical 32x128 character sheet to FireRed's 9-frame layout."""
+"""Convert APHRODITE's 2x4 overworld sheet into FireRed's 9-frame strip."""
 from pathlib import Path
 from PIL import Image
 
@@ -15,32 +15,34 @@ def replace(source: Path, target: Path) -> None:
     if target_size != (144, 32):
         raise SystemExit(f"Expected FireRed target sheet 144x32, got {target_size}")
 
-    # APHRODITE artwork is four 32x32 poses stacked vertically.
-    # FireRed expects nine 16x32 frames in one horizontal strip.
-    poses = []
+    # The source is eight independent 16x32 frames in a 2-column x 4-row grid.
+    # Never resize a 32x32 pair: that merges two people/poses into one frame.
+    frames = []
     for row in range(4):
-        frame = sheet.crop((0, row * 32, 32, (row + 1) * 32))
-        poses.append(frame.resize((16, 32), Image.Resampling.LANCZOS))
-    # Preserve the available poses and fill the nine engine slots without
-    # stretching the complete sheet or introducing malformed frame boundaries.
-    order = [0, 0, 1, 1, 2, 2, 3, 3, 0]
+        for col in range(2):
+            frames.append(sheet.crop((col * 16, row * 32,
+                                      (col + 1) * 16, (row + 1) * 32)))
+    # FireRed's strip has nine 16x32 cells. Keep all eight source cells intact
+    # and repeat the first cell for the ninth slot.
+    order = [0, 1, 2, 3, 4, 5, 6, 7, 0]
     out = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
-    for i, pose_index in enumerate(order):
-        out.alpha_composite(poses[pose_index], (i * 16, 0))
+    for i, frame_index in enumerate(order):
+        out.alpha_composite(frames[frame_index], (i * 16, 0))
 
-    # Keep transparent pixels transparent; quantize to the 4bpp palette format.
-    rgb = out.convert("RGB")
-    palette = Image.new("P", (1, 1))
-    colors = [(0,0,0),(255,255,255),(180,40,40),(220,170,70),
-              (70,100,150),(70,140,90),(120,80,150),(170,120,90),
-              (40,40,40),(230,190,150),(130,130,130),(240,220,120),
-              (80,160,180),(180,100,120),(100,70,50),(240,240,240)]
-    palette.putpalette([v for c in colors for v in c] + [0] * (768 - 48))
-    indexed = rgb.quantize(palette=palette, dither=Image.Dither.NONE)
-    indexed.paste(0, mask=out.getchannel("A").point(lambda a: 255 if a < 128 else 0))
-    indexed.info["transparency"] = 0
+    # Indexed 4bpp-compatible image; preserve transparency as palette index 0.
+    opaque = out.convert("RGB")
+    indexed = opaque.quantize(colors=15, method=Image.Quantize.MEDIANCUT,
+                              dither=Image.Dither.NONE)
+    # Shift opaque palette indices by one, reserving index 0 for transparency.
+    pal = indexed.getpalette()[:45]
+    shifted = [0, 0, 0] + pal + [0] * (768 - 3 - len(pal))
+    indexed.putpalette(shifted)
+    pixels = indexed.point(lambda value: value + 1)
+    pixels.paste(0, mask=out.getchannel("A").point(
+        lambda alpha: 255 if alpha < 128 else 0))
+    pixels.info["transparency"] = 0
     target.parent.mkdir(parents=True, exist_ok=True)
-    indexed.save(target, optimize=True)
+    pixels.save(target, optimize=True)
 
 def main() -> None:
     import sys
@@ -50,7 +52,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_fire_red_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE player sheets converted to FireRed 9-frame layout.")
+    print("APHRODITE 2x4 protagonist frames converted to FireRed 9-frame strips.")
 
 if __name__ == "__main__":
     main()
