@@ -63,22 +63,22 @@ species_data = {
 }
 source = species_path.read_text()
 for symbol, data in species_data.items():
-    pattern = rf"(\\[{symbol}\\] =\\s*\\{{)(.*?)(\\n    \\}},)"
+    pattern = rf"(\[{symbol}\] =\s*\{{)(.*?)(\n    \}},)"
     match = re.search(pattern, source, flags=re.S)
     if not match:
         raise SystemExit(f"Could not locate species data block for {symbol}")
     block = match.group(2)
     hp, attack, defense, speed, sp_attack, sp_defense = data["stats"]
     replacements = {
-        r"\\.baseHP = \\d+": f".baseHP = {hp}",
-        r"\\.baseAttack = \\d+": f".baseAttack = {attack}",
-        r"\\.baseDefense = \\d+": f".baseDefense = {defense}",
-        r"\\.baseSpeed = \\d+": f".baseSpeed = {speed}",
-        r"\\.baseSpAttack = \\d+": f".baseSpAttack = {sp_attack}",
-        r"\\.baseSpDefense = \\d+": f".baseSpDefense = {sp_defense}",
-        r"\\.types = \\{TYPE_[A-Z_]+, TYPE_[A-Z_]+\\}": f".types = {{{data['types'][0]}, {data['types'][1]}}}",
-        r"\\.abilities = \\{ABILITY_[A-Z_]+, ABILITY_[A-Z_]+\\}": f".abilities = {{{data['abilities'][0]}, {data['abilities'][1]}}}",
-        r"\\.bodyColor = BODY_COLOR_[A-Z]+": f".bodyColor = {data['color']}",
+        r"\.baseHP = \d+": f".baseHP = {hp}",
+        r"\.baseAttack = \d+": f".baseAttack = {attack}",
+        r"\.baseDefense = \d+": f".baseDefense = {defense}",
+        r"\.baseSpeed = \d+": f".baseSpeed = {speed}",
+        r"\.baseSpAttack = \d+": f".baseSpAttack = {sp_attack}",
+        r"\.baseSpDefense = \d+": f".baseSpDefense = {sp_defense}",
+        r"\.types = \{TYPE_[A-Z_]+, TYPE_[A-Z_]+\}": f".types = {{{data['types'][0]}, {data['types'][1]}}}",
+        r"\.abilities = \{ABILITY_[A-Z_]+, ABILITY_[A-Z_]+\}": f".abilities = {{{data['abilities'][0]}, {data['abilities'][1]}}}",
+        r"\.bodyColor = BODY_COLOR_[A-Z]+": f".bodyColor = {data['color']}",
     }
     for regex, value in replacements.items():
         block, count = re.subn(regex, value, block, count=1)
