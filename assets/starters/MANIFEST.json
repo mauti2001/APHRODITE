@@ -1,0 +1,65 @@
+[
+  {
+    "name": "LUNIO",
+    "png": "lunio_front.png",
+    "data": "lunio_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "LUNAVRA",
+    "png": "lunavra_front.png",
+    "data": "lunavra_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "NOCTILUME",
+    "png": "noctilume_front.png",
+    "data": "noctilume_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "ROCCIOLO",
+    "png": "rocciolo_front.png",
+    "data": "rocciolo_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "CRAGORNO",
+    "png": "cragorno_front.png",
+    "data": "cragorno_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "GEMMADRAGO",
+    "png": "gemmadrago_front.png",
+    "data": "gemmadrago_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "ELETTINO",
+    "png": "elettino_front.png",
+    "data": "elettino_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "SAETTIX",
+    "png": "saettix_front.png",
+    "data": "saettix_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  },
+  {
+    "name": "FULGARIS",
+    "png": "fulgaris_front.png",
+    "data": "fulgaris_front_4bpp.bin",
+    "size": "64x64",
+    "format": "4bpp tiled, 16-color palette"
+  }
+]
