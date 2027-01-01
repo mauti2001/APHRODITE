@@ -1,62 +1,44 @@
 #!/usr/bin/env python3
-"""Install APHRODITE player frames in FireRed's 9-frame horizontal sheets."""
+"""Convert APHRODITE's vertical 32x128 character sheet to FireRed's 9-frame layout."""
 from pathlib import Path
 from PIL import Image
-
-FRAME_W, FRAME_H = 16, 32
-FRAME_COUNT = 9
 
 def replace(source: Path, target: Path) -> None:
     if not source.is_file() or not target.is_file():
         raise SystemExit(f"Missing player asset or upstream target: {source} / {target}")
-
-    with Image.open(source) as src:
-        rgba = src.convert("RGBA")
-
-    # APHRODITE source sheets are arranged as 2 columns x 4 rows of
-    # 16x32 frames. FireRed expects 9 frames in one horizontal row.
-    if rgba.width % FRAME_W or rgba.height % FRAME_H:
-        raise SystemExit(
-            f"Unexpected source sheet size {rgba.size}; expected multiples "
-            f"of {FRAME_W}x{FRAME_H}"
-        )
-
-    frames = []
-    for y in range(0, rgba.height, FRAME_H):
-        for x in range(0, rgba.width, FRAME_W):
-            frames.append(rgba.crop((x, y, x + FRAME_W, y + FRAME_H)))
-
-    if len(frames) != 8:
-        raise SystemExit(
-            f"Unexpected APHRODITE frame count: {len(frames)}; expected 8 "
-            "frames in a 2x4 sheet"
-        )
-
-    # Keep all authored poses and fill FireRed's ninth slot with the
-    # first neutral pose rather than stretching the entire sheet.
-    frames.append(frames[0].copy())
-    sheet = Image.new("RGBA", (FRAME_W * FRAME_COUNT, FRAME_H), (0, 0, 0, 0))
-    for index, frame in enumerate(frames):
-        sheet.alpha_composite(frame, (index * FRAME_W, 0))
-
-    # Preserve the upstream player palette so the generated 4bpp graphics
-    # use the palette expected by FireRed's player object-event definition.
+    with Image.open(source) as im:
+        sheet = im.convert("RGBA")
     with Image.open(target) as old:
-        if old.size != (FRAME_W * FRAME_COUNT, FRAME_H):
-            raise SystemExit(
-                f"Unexpected FireRed target size {old.size}; expected "
-                f"{(FRAME_W * FRAME_COUNT, FRAME_H)}"
-            )
-        old_p = old.convert("P")
-        palette = Image.new("P", (1, 1))
-        palette.putpalette(old_p.getpalette())
-        transparent_index = old.info.get("transparency", 0)
+        target_size = old.size
+    if sheet.size != (32, 128):
+        raise SystemExit(f"Expected APHRODITE sheet 32x128, got {sheet.size}")
+    if target_size != (144, 32):
+        raise SystemExit(f"Expected FireRed target sheet 144x32, got {target_size}")
 
-    rgb = sheet.convert("RGB")
+    # APHRODITE artwork is four 32x32 poses stacked vertically.
+    # FireRed expects nine 16x32 frames in one horizontal strip.
+    poses = []
+    for row in range(4):
+        frame = sheet.crop((0, row * 32, 32, (row + 1) * 32))
+        poses.append(frame.resize((16, 32), Image.Resampling.LANCZOS))
+    # Preserve the available poses and fill the nine engine slots without
+    # stretching the complete sheet or introducing malformed frame boundaries.
+    order = [0, 0, 1, 1, 2, 2, 3, 3, 0]
+    out = Image.new("RGBA", (144, 32), (0, 0, 0, 0))
+    for i, pose_index in enumerate(order):
+        out.alpha_composite(poses[pose_index], (i * 16, 0))
+
+    # Keep transparent pixels transparent; quantize to the 4bpp palette format.
+    rgb = out.convert("RGB")
+    palette = Image.new("P", (1, 1))
+    colors = [(0,0,0),(255,255,255),(180,40,40),(220,170,70),
+              (70,100,150),(70,140,90),(120,80,150),(170,120,90),
+              (40,40,40),(230,190,150),(130,130,130),(240,220,120),
+              (80,160,180),(180,100,120),(100,70,50),(240,240,240)]
+    palette.putpalette([v for c in colors for v in c] + [0] * (768 - 48))
     indexed = rgb.quantize(palette=palette, dither=Image.Dither.NONE)
-    alpha = sheet.getchannel("A")
-    indexed.paste(transparent_index, mask=alpha.point(lambda a: 255 if a < 128 else 0))
-    indexed.info["transparency"] = transparent_index
+    indexed.paste(0, mask=out.getchannel("A").point(lambda a: 255 if a < 128 else 0))
+    indexed.info["transparency"] = 0
     target.parent.mkdir(parents=True, exist_ok=True)
     indexed.save(target, optimize=True)
 
@@ -64,15 +46,11 @@ def main() -> None:
     import sys
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "upstream/pokefirered")
     assets = Path("assets/protagonists")
-    replace(
-        assets / "male_fire_red_overworld.png",
-        root / "graphics/object_events/pics/people/red_normal.png",
-    )
-    replace(
-        assets / "female_fire_red_overworld.png",
-        root / "graphics/object_events/pics/people/green_normal.png",
-    )
-    print("APHRODITE male/female overworld frames installed in FireRed layout.")
+    replace(assets / "male_fire_red_overworld.png",
+            root / "graphics/object_events/pics/people/red_normal.png")
+    replace(assets / "female_fire_red_overworld.png",
+            root / "graphics/object_events/pics/people/green_normal.png")
+    print("APHRODITE player sheets converted to FireRed 9-frame layout.")
 
 if __name__ == "__main__":
     main()
