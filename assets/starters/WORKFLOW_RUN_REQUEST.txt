@@ -1,0 +1,2 @@
+Richiesta di avvio del workflow prepare-aphrodite-workspace tramite trigger push.
+Questo file è solo un marcatore di avvio; non modifica gli asset di gioco.
