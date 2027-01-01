@@ -9,9 +9,9 @@ lab_path = root / "data/maps/PalletTown_ProfessorOaksLab/scripts.inc"
 text_path = root / "data/maps/PalletTown_ProfessorOaksLab/text.inc"
 species_path = root / "src/data/pokemon/species_info.h"
 mapping = {
-    "SPECIES_BULBASAUR": "LUNIO",
-    "SPECIES_SQUIRTLE": "ROCCIOLO",
-    "SPECIES_CHARMANDER": "ELETTINO",
+    "SPECIES_BULBASAUR": "VERDOR",
+    "SPECIES_SQUIRTLE": "MARIS",
+    "SPECIES_CHARMANDER": "IGNAR",
 }
 for path in (names_path, lab_path, text_path, species_path):
     if not path.is_file():
@@ -31,7 +31,7 @@ for symbol, label in mapping.items():
 names_path.write_text("".join(lines))
 
 dialogue = text_path.read_text()
-for old, new in {"CHARMANDER": "ELETTINO", "SQUIRTLE": "ROCCIOLO", "BULBASAUR": "LUNIO"}.items():
+for old, new in {"CHARMANDER": "IGNAR", "SQUIRTLE": "MARIS", "BULBASAUR": "VERDOR"}.items():
     if old not in dialogue:
         raise SystemExit(f"Expected starter name {old} not found in Professor Oak dialogue")
     dialogue = dialogue.replace(old, new)
@@ -87,5 +87,5 @@ for symbol, data in species_data.items():
     source = source[:match.start(2)] + block + source[match.end(2):]
 species_path.write_text(source)
 
-print("APHRODITE starter names, dialogue, base stats, types and abilities applied.")
+print("APHRODITE starter names, dialogue, base stats, types and abilities applied: IGNAR, MARIS, VERDOR.")
 print("Prototype limitation: existing species IDs, Pokédex numbers, icons and evolution tables are reused.")
