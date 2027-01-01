@@ -17,7 +17,7 @@ for symbol, label in (("SPECIES_BULBASAUR", "LUNIO"),
                       ("SPECIES_SQUIRTLE", "ROCCIOLO"),
                       ("SPECIES_CHARMANDER", "ELETTINO")):
     import re
-    match = re.search(rf"\\[{symbol}\\]\\s*=\\s*_\\(\"([^\"]+)\"\\)", names)
+    match = re.search(rf"\[{symbol}\]\s*=\s*_\("([^"]+)"\)", names)
     if not match or match.group(1) != label:
         raise SystemExit(f"Starter name patch missing: {symbol} should be {label}")
     if label not in dialogue:
@@ -47,5 +47,5 @@ report = {
     "scope": "starter source tables and front/back sprite files verified before ROM upload; not emulator-tested"
 }
 out = project / "APHRODITE_BUILD_VERIFICATION.json"
-out.write_text(json.dumps(report, indent=2) + "\\n")
+out.write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
