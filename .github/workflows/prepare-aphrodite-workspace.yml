@@ -58,13 +58,15 @@ jobs:
         run: python3 tools/stage_aphrodite_world_art.py upstream/pokefirered
       - name: Convert APHRODITE world art to GBA 4bpp assets
         run: python3 tools/convert_aphrodite_world_tiles.py upstream/pokefirered
+      - name: Apply APHRODITE male and female overworld protagonists
+        run: python3 tools/apply_aphrodite_protagonists.py upstream/pokefirered
       - name: Apply APHRODITE starter names
         run: python3 tools/apply_aphrodite_starters.py upstream/pokefirered
       - name: Apply APHRODITE starter battle sprites
         run: python3 tools/apply_aphrodite_starter_graphics.py upstream/pokefirered
       - name: Apply Fairy type patch
         run: python3 tools/apply_fairy_type.py
-      - name: Compile FireRed Rev 1 with APHRODITE type changes
+      - name: Compile FireRed Rev 1 with APHRODITE changes
         working-directory: upstream/pokefirered
         run: |
           make -j2 firered_rev1
@@ -84,8 +86,5 @@ jobs:
           retention-days: 14
       - name: Report scope
         run: |
-          echo "Fairy type source patch compiled if this workflow succeeds."
-          echo "Starter graphics staging step executed for the three existing starter slots."
-          echo "Evolution-line species and complete battle data are not yet integrated."
-
-# Rebuild trigger: publish the verified ROM as a downloadable artifact.
+          echo "APHRODITE overworld protagonist graphics and starter changes compiled if this workflow succeeds."
+          echo "The original player animation tables are retained."
