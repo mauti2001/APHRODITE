@@ -68,11 +68,15 @@ jobs:
           make -j2 firered_rev1
           test -s pokefirered_rev1.gba
           stat -c "Compiled ROM size: %s bytes" pokefirered_rev1.gba
-      - name: Upload compiled APHRODITE ROM
+      - name: Verify APHRODITE starter integration and ROM
+        run: python3 tools/verify_aphrodite_build.py upstream/pokefirered upstream/pokefirered/pokefirered_rev1.gba
+      - name: Upload compiled APHRODITE ROM and verification report
         uses: actions/upload-artifact@v4
         with:
-          name: APHRODITE-FireRed-Rev1-build
-          path: upstream/pokefirered/pokefirered_rev1.gba
+          name: APHRODITE-FireRed-Rev1-${{ github.run_id }}
+          path: |
+            upstream/pokefirered/pokefirered_rev1.gba
+            APHRODITE_BUILD_VERIFICATION.json
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
