@@ -1,0 +1,18 @@
+{
+  "game": "Pokemon FireRed",
+  "region": "USA",
+  "revision": 1,
+  "game_code": "BPRE",
+  "base_rom": {
+    "filename": "Pokemon-FireRed(1).gba",
+    "sha1": "dd5945db9b930750cb39d00c84da8571feebf417",
+    "sha256": "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059",
+    "keep_private": true
+  },
+  "upstream_source": {
+    "repository": "https://github.com/pret/pokefirered",
+    "revision_target": "pokefirered_rev1.gba",
+    "sha1": "dd5945db9b930750cb39d00c84da8571feebf417"
+  },
+  "status": "target-selected; source integration and ROM build not yet completed"
+}
