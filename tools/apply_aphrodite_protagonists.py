@@ -67,7 +67,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("APHRODITE: corrected left/right profile row and reduced player scale.")
+    print("APHRODITE: corrected left/right profile row and enlarged player within native GBA frame.")
 
 if __name__ == "__main__":
     main()
