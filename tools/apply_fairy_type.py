@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply APHRODITE's Fairy type to the checked-out pokeFireRed source."""
+"""Apply APHRODITE Fairy type to FireRed source; run by build workflow."""
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / "upstream" / "pokefirered"
