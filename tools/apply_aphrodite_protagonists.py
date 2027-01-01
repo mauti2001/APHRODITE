@@ -23,11 +23,11 @@ def replace(source: Path, target: Path) -> None:
                           (col + 1) * 16, (row + 1) * 32))
               for col in range(4)] for row in range(4)]
 
-    # Full-sheet row order: front, left profile, right profile, back.
+    # Full-sheet row order: front, right profile, left profile, back.
     # FireRed slots: 0 front idle, 1 back idle, 2 left idle,
     # 3/4 front steps, 5/6 back steps, 7/8 left-profile steps.
-    # Select two distinct stepping poses from the four-frame walk cycle.
-    front, side, back = cells[0], cells[1], cells[3]
+    # Use the left-facing profile row for FireRed west; FireRed mirrors it for east.
+    front, _right, side, back = cells[0], cells[1], cells[2], cells[3]
     order = [
         front[0], back[0], side[0],
         front[1], front[0],
@@ -53,7 +53,7 @@ def main() -> None:
             root / "graphics/object_events/pics/people/red_normal.png")
     replace(assets / "female_overworld.png",
             root / "graphics/object_events/pics/people/green_normal.png")
-    print("Full APHRODITE 4x4 walk cycles mapped to FireRed's native 9-frame animation.")
+    print("APHRODITE left/right facing corrected; FireRed native east flip retained.")
 
 if __name__ == "__main__":
     main()
