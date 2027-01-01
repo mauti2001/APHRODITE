@@ -40,7 +40,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils-arm-none-eabi libpng-dev
+          sudo apt-get install -y build-essential binutils-arm-none-eabi libpng-dev\n          python3 -m pip install --break-system-packages pillow
       - name: Build and install agbcc
         working-directory: upstream/pokefirered/agbcc
         run: |
@@ -69,6 +69,6 @@ jobs:
       - name: Report scope
         run: |
           echo "Fairy type source patch compiled if this workflow succeeds."
-          echo "Starter species and their complete battle data are not yet integrated."
+          echo "Three starter front/back graphics and palettes were staged for the existing starter slots."\n          echo "Evolution-line species and complete battle data are not yet integrated."
 
 # Rebuild trigger: publish the verified ROM as a downloadable artifact.
