@@ -38,7 +38,7 @@ jobs:
 
       - name: Build modified Nintendo DS project
         working-directory: upstream
-        run: make
+        run: make rom
 
       - name: Verify modified ROM exists and report checksum
         working-directory: upstream
