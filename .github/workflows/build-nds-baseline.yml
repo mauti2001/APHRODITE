@@ -15,7 +15,7 @@ permissions:
 jobs:
   build-aphrodite-intro:
     runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    timeout-minutes: 46
     steps:
       - name: Check out APHRODITE repository
         uses: actions/checkout@v4
