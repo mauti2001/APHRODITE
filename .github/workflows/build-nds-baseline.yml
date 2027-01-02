@@ -1,4 +1,4 @@
-name: Nintendo DS baseline build (not APHRODITE)
+name: APHRODITE Nintendo DS intro build
 
 on:
   workflow_dispatch:
@@ -7,15 +7,19 @@ on:
       - nintendo-ds-platinum
     paths:
       - ".github/workflows/build-nds-baseline.yml"
+      - "tools/apply_aphrodite_intro.py"
 
 permissions:
   contents: read
 
 jobs:
-  build-baseline:
+  build-aphrodite-intro:
     runs-on: ubuntu-22.04
     timeout-minutes: 45
     steps:
+      - name: Check out APHRODITE repository
+        uses: actions/checkout@v4
+
       - name: Install Nintendo DS build dependencies
         run: |
           sudo dpkg --add-architecture i386
@@ -29,30 +33,29 @@ jobs:
           git checkout dcc2b8959392b45488aa1266f8792f2c66f9485f
           git submodule update --init --recursive
 
-      - name: Build upstream Pokémon Platinum Rev 1 baseline
+      - name: Apply APHRODITE prologue dialogue to native intro
+        run: python3 tools/apply_aphrodite_intro.py
+
+      - name: Build modified Nintendo DS project
         working-directory: upstream
         run: make
 
-      - name: Verify expected Rev 1 output
+      - name: Verify modified ROM exists and report checksum
         working-directory: upstream
         run: |
-          test -f build/pokeplatinum.us.nds
-          echo "Actual SHA-1:"
+          test -s build/pokeplatinum.us.nds
           sha1sum build/pokeplatinum.us.nds
-          echo "Expected upstream Rev 1 SHA-1: 0862ec35b24de5c7e2dcb88c9eea0873110d755c"
-          ACTUAL="$(sha1sum build/pokeplatinum.us.nds | cut -d ' ' -f 1)"
-          test "$ACTUAL" = "0862ec35b24de5c7e2dcb88c9eea0873110d755c"
 
-      - name: Upload clearly labelled baseline artifact
+      - name: Upload APHRODITE intro build
         uses: actions/upload-artifact@v4
         with:
-          name: POKEPLATINUM_BASELINE_NOT_APHRODITE
+          name: APHRODITE_DS_INTRO_TEXT_BUILD
           path: upstream/build/pokeplatinum.us.nds
           if-no-files-found: error
           retention-days: 7
 
-      - name: State current integration limitation
+      - name: Report implementation scope
         run: |
-          echo "This workflow only verifies the upstream vanilla Pokémon Platinum build."
-          echo "The APHRODITE intro overlay is not yet integrated into the upstream engine."
-          echo "Do not distribute this artifact as an APHRODITE ROM."
+          echo "This artifact contains APHRODITE Italian prologue dialogue in the upstream native intro app."
+          echo "Custom intro artwork, maps, music, persistent skip flag, and full game content are not included."
+          echo "Emulator verification is still required."
