@@ -1,24 +1,21 @@
-# APHRODITE
+# APHRODITE — Nintendo DS
 
-Original monster-catching adventure planned as a Pokémon FireRed-inspired GBA project (BPRE), with original creatures, maps, characters and story.
+APHRODITE's active target is a Nintendo DS game based on the Pokémon Platinum decompilation workflow. The intended presentation is top-down 2D with original APHRODITE art, maps, characters, creatures and story.
 
 ## Project contents
-- `docs/GAME_DESIGN.md`: gameplay loop, controls, battles and progression.
-- `docs/WORLD_AND_MISSIONS.md`: nine-region world framework and mission types.
-- `docs/STORY_AND_CAST.md`: story premise and cast requirements.
-- `docs/TECHNICAL_ROADMAP.md`: implementation milestones and technical limits.
-- `docs/STARTERS.md`: confirmed starter evolution lines.
-- `data/`: editable planning tables, including 400 Pokédex planning slots.
-- `tools/validate_project.py`: checks planning CSV structure.
-- `.github/workflows/validate-data.yml`: validates project data on relevant pushes and pull requests.
+- `docs/PLATINUM_MIGRATION_PLAN.md`: migration rules and technical phases.
+- `docs/PROJECT_BIBLE.md`, `docs/STORY_AND_CAST.md`, `docs/WORLD_AND_MISSIONS.md`: design material to audit and adapt for DS.
+- `data/`: planning tables; these are not yet integrated into a DS game.
+- `assets/`: original art experiments; formats and compatibility must be verified before integration.
+- `config/nds-target.json`: intended DS target and build constraints.
 
-## Confirmed starters
-- LUNÌO → LUNAVRA → NOCTILUME (Buio/Folletto)
-- ROCCIÒLO → CRAGORNO → GEMMADRAGO (Terra/Roccia)
-- ELETTINO → SAETTIX → FULGARIS (Elettro)
+## World target
+Nine regions inspired by Rome, Paris, Tokyo, Cairo, London, Washington, Brasilia, Bangkok and Athens. The final League is in New York, at the Empire State Building.
 
-## Current status
-This repository is a project workspace, not a finished playable ROM. The earlier title-preview IPS changes only the internal ROM title; it does not add maps, creatures, graphics or gameplay. Do not upload or redistribute the copyrighted base ROM; use a legally obtained matching base locally when a real patch is built.
+## Technical status
+This branch is the Nintendo DS migration track. The previous FireRed/GBA workflow is not a DS build and must not be used to produce an APHRODITE Nintendo DS ROM. No playable APHRODITE .nds build or distributable patch is claimed to exist yet.
+
+The next technical gate is to connect and verify the Pokémon Platinum source/decompilation and its exact supported base-ROM revision, then add a DS-specific build workflow. Never commit or distribute the copyrighted base ROM. A patch can be generated only after a modified build exists and has been tested.
 
 ## Validation
-Run `python tools/validate_project.py` to validate planning data. A successful check does not mean a ROM has been compiled.
+Project-data validation checks planning data only. It does not compile a ROM.
