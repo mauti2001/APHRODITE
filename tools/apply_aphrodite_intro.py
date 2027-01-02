@@ -90,7 +90,7 @@ if missing:
 for message_id, lines in replacements.items():
     # The upstream Platinum message encoder uses a limited character map.
     # Convert Italian diacritics to plain ASCII before encoding.
-    safe_lines = [unicodedata.normalize("NFKD", line).encode("ascii", "ignore").decode("ascii") for line in lines]
+    safe_lines = [unicodedata.normalize("NFKD", line).encode("ascii", "ignore").decode("ascii").replace("\u0027", "’") for line in lines]
     messages[message_id]["en_US"] = safe_lines
 
 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
