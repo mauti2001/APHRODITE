@@ -1,0 +1,62 @@
+{
+  "sequence_id": "aphrodite_prologue_ds",
+  "trigger": "new_game_after_title_start",
+  "resume_saved_game": "continue_without_replaying_prologue",
+  "seen_flag": "APHRODITE_INTRO_SEEN",
+  "skip_after_first_view": "B_BUTTON",
+  "scenes": [
+    {
+      "id": "legend",
+      "background": "black_to_nine_lights",
+      "lines": [
+        {"speaker":"Narratore","text":"Molto tempo fa, nove Cristalli Primordiali proteggevano nove regni. La loro luce manteneva l'equilibrio tra il mondo degli uomini e quello delle creature."},
+        {"speaker":"Narratore","text":"AETHERION, il Guardiano dell'Equilibrio, vegliava sui cristalli. Ma una guerra antica spezzò quell'armonia... e il suo potere scomparve."},
+        {"speaker":"Narratore","text":"Da allora, una profezia attende di compiersi."}
+      ]
+    },
+    {
+      "id": "the_child",
+      "background": "ruined_temple_then_village",
+      "lines": [
+        {"speaker":"Narratore","text":"Molti anni fa, un bambino fu trovato davanti a un tempio distrutto. Non ricordava nulla. Accanto a lui c'era un simbolo identico a quello dei Cristalli."},
+        {"speaker":"Narratore","text":"Una famiglia lo accolse e gli diede una casa. Ma il suo passato rimase un mistero."}
+      ]
+    },
+    {
+      "id": "the_omen",
+      "background": "village_at_night",
+      "lines": [
+        {"speaker":"Creatura misteriosa","text":"A... ETHERION..."},
+        {"speaker":"Narratore","text":"Quella notte, il nome dimenticato tornò a farsi sentire."}
+      ]
+    },
+    {
+      "id": "professor_orion",
+      "background": "orion_laboratory",
+      "lines": [
+        {"speaker":"Professor Orion","text":"Questi segni indicano i nove Cristalli Primordiali. Da qualche tempo, in ogni regno si verificano fenomeni inspiegabili."},
+        {"speaker":"Professor Orion","text":"Qualcuno li sta cercando. Se i cristalli venissero riuniti con l'intento sbagliato, l'equilibrio del mondo potrebbe crollare."},
+        {"speaker":"Protagonista","text":"E cosa c'entro io?"},
+        {"speaker":"Professor Orion","text":"Il simbolo che porti con te è identico a quello inciso nel tempio. Credo che il tuo passato sia legato a questa storia."}
+      ]
+    },
+    {
+      "id": "zero",
+      "background": "shadowed_figure_and_crystal",
+      "lines": [
+        {"speaker":"ZERO","text":"I nove cristalli saranno miei. Il mondo non resterà prigioniero dell'equilibrio imposto dagli antichi."},
+        {"speaker":"Professor Orion","text":"Non sappiamo chi sia, ma dobbiamo fermarlo prima che trovi tutti i cristalli."}
+      ]
+    },
+    {
+      "id": "journey_begins",
+      "background": "laboratory_to_first_playable_scene",
+      "lines": [
+        {"speaker":"Professor Orion","text":"Il viaggio sarà lungo. Incontrerai nuove creature, stringerai alleanze e visiterai regni molto diversi. Ma prima devi scegliere il compagno che ti accompagnerà."},
+        {"speaker":"Narratore","text":"Il mistero dei nove cristalli sta per riemergere. E il viaggio di APHRODITE comincia qui."}
+      ],
+      "next": "first_playable_scene_and_current_starter_selection"
+    }
+  ],
+  "implementation_status": "dialogue_and_event_specification_only_not_yet_integrated_into_nds_rom"
+}
