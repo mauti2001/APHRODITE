@@ -1,0 +1,58 @@
+name: Nintendo DS baseline build (not APHRODITE)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - nintendo-ds-platinum
+    paths:
+      - ".github/workflows/build-nds-baseline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-baseline:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Install Nintendo DS build dependencies
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y bison flex g++ gcc-arm-none-eabi git make ninja-build pkg-config wget python3 xz-utils nasm libc6:i386 libpng-dev
+
+      - name: Check out pinned upstream decompilation
+        run: |
+          git clone --recurse-submodules https://github.com/pret/pokeplatinum.git upstream
+          cd upstream
+          git checkout dcc2b8959392b45488aa1266f8792f2c66f9485f
+          git submodule update --init --recursive
+
+      - name: Build upstream Pokémon Platinum Rev 1 baseline
+        working-directory: upstream
+        run: make
+
+      - name: Verify expected Rev 1 output
+        working-directory: upstream
+        run: |
+          test -f build/pokeplatinum.us.nds
+          echo "Actual SHA-1:"
+          sha1sum build/pokeplatinum.us.nds
+          echo "Expected upstream Rev 1 SHA-1: 0862ec35b24de5c7e2dcb88c9eea0873110d755c"
+          ACTUAL="$(sha1sum build/pokeplatinum.us.nds | cut -d ' ' -f 1)"
+          test "$ACTUAL" = "0862ec35b24de5c7e2dcb88c9eea0873110d755c"
+
+      - name: Upload clearly labelled baseline artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: POKEPLATINUM_BASELINE_NOT_APHRODITE
+          path: upstream/build/pokeplatinum.us.nds
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: State current integration limitation
+        run: |
+          echo "This workflow only verifies the upstream vanilla Pokémon Platinum build."
+          echo "The APHRODITE intro overlay is not yet integrated into the upstream engine."
+          echo "Do not distribute this artifact as an APHRODITE ROM."
