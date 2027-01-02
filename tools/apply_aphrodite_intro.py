@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Apply APHRODITE's Italian prologue text to the verified Platinum intro app.
+"""Apply APHRODITE intro text patcher (supports native Platinum message encoding).
+
+Apply APHRODITE's Italian prologue text to the verified Platinum intro app.
 
 This deliberately reuses the upstream Rowan intro application's existing message
 IDs and control flow. It changes dialogue only; it does not claim custom scene
