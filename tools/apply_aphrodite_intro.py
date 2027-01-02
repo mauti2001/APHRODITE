@@ -6,6 +6,7 @@ IDs and control flow. It changes dialogue only; it does not claim custom scene
 art, maps, music, save flags, or the complete APHRODITE game are implemented.
 """
 import json
+import unicodedata
 from pathlib import Path
 
 path = Path("upstream/res/text/rowan_intro.json")
@@ -87,7 +88,10 @@ if missing:
     raise SystemExit("Missing upstream text IDs: " + ", ".join(missing))
 
 for message_id, lines in replacements.items():
-    messages[message_id]["en_US"] = lines
+    # The upstream Platinum message encoder uses a limited character map.
+    # Convert Italian diacritics to plain ASCII before encoding.
+    safe_lines = [unicodedata.normalize("NFKD", line).encode("ascii", "ignore").decode("ascii") for line in lines]
+    messages[message_id]["en_US"] = safe_lines
 
 path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Patched {len(replacements)} APHRODITE dialogue entries in {path}")
