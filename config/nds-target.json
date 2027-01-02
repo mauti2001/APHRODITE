@@ -1,0 +1,22 @@
+{
+  "project": "APHRODITE",
+  "platform": "Nintendo DS",
+  "target_game": "Pokemon Platinum",
+  "target_repository": "https://github.com/pret/pokeplatinum",
+  "build_output_expected": "build/pokeplatinum.us.nds",
+  "base_rom_policy": "User-supplied legally obtained ROM stays outside the repository and CI artifacts.",
+  "status": "migration-track-created; upstream source and exact base revision still need verification",
+  "world_regions": [
+    "Rome",
+    "Paris",
+    "Tokyo",
+    "Cairo",
+    "London",
+    "Washington",
+    "Brasilia",
+    "Bangkok",
+    "Athens"
+  ],
+  "league_location": "New York — Empire State Building",
+  "planned_species": 400
+}
